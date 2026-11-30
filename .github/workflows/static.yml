@@ -9,6 +9,12 @@ on:
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
+  # The daily scan commits with GITHUB_TOKEN, which can't trigger the push event above,
+  # so deploy whenever a scan finishes.
+  workflow_run:
+    workflows: ["Scan subdomains"]
+    types: [completed]
+
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
@@ -34,7 +40,7 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5  # v3 artifacts are invisible to deploy-pages v5.0.1+
         with:
           # Upload entire repository
           path: '.'
