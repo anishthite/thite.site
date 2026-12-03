@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tailnet status page</title>
+<style>
+  body { font: 14px/1.5 -apple-system, system-ui, sans-serif; max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
+  table { border-collapse: collapse; width: 100%; margin-bottom: 1.5rem; }
+  th, td { border: 1px solid #ddd; padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #f6f6f6; }
+  code { background: #f3f3f3; padding: 0 3px; }
+</style>
+</head>
+<body>
+<h1>Tailnet status page — 2026-12-03</h1>
+<p>Ask: an infra status page on thite.site that pings <code>towel</code> on the tailnet and shows whether it is up.</p>
+
+<h2>Decisions</h2>
+<table>
+<tr><th>ID</th><th>Decision</th><th>Why</th></tr>
+<tr><td id="D-1">D-1</td><td>Probe from a scheduled GitHub Action that joins the tailnet as an ephemeral <code>tag:status</code> node (tailscale/github-action@v4) and runs <code>tailscale ping</code>.</td><td>Site is static Pages; a browser can't reach the tailnet. Keeps towel off the public internet (no Funnel).</td></tr>
+<tr><td id="D-2">D-2</td><td>Auth by workload identity federation (secrets <code>TS_OAUTH_CLIENT_ID</code> + <code>TS_AUDIENCE</code>).</td><td>No long-lived Tailscale secret; auth keys expire in ≤90 days.</td></tr>
+<tr><td id="D-3">D-3</td><td>Results go to a one-commit <code>status</code> branch (force-pushed); the page reads it from raw.githubusercontent.com.</td><td>No commit every 5 min on main, no Pages redeploy per check.</td></tr>
+<tr><td id="D-4">D-4</td><td>States: up (pong), down (no pong within 75 s), unknown (probe broke), stale (no check for 30 min).</td><td>A broken Action must not read as towel being down.</td></tr>
+<tr><td id="D-5">D-5</td><td>Direct-route endpoint (<code>via ip:port</code>) is not stored; only relay region names are.</td><td>From a runner the direct endpoint is towel's home public IP, and the repo is public.</td></tr>
+</table>
+
+<h2>Tradeoffs</h2>
+<table>
+<tr><th>ID</th><th>Tradeoff</th></tr>
+<tr><td id="T-1">T-1</td><td>GitHub cron is best-effort: runs can slip 5–20 min, so resolution is coarse. Raw CDN caches ~5 min on top.</td></tr>
+<tr><td id="T-2">T-2</td><td>The 75 s retry budget covers the new node's propagation delay but makes a down check take ~1.5 min of runner time (free on public repos).</td></tr>
+</table>
+
+<h2>Assumptions</h2>
+<table>
+<tr><th>ID</th><th>Assumption</th></tr>
+<tr><td id="A-1">A-1</td><td>The tailnet policy lets <code>tag:status</code> reach towel (true for the default allow-all policy once the tag has an owner).</td></tr>
+</table>
+
+<h2>Reversibility</h2>
+<table>
+<tr><th>ID</th><th>Note</th></tr>
+<tr><td id="R-1">R-1</td><td>Delete the workflow, <code>status/</code>, the <code>status</code> branch and the Tailscale trust credential. Nothing on main depends on it.</td></tr>
+</table>
+
+<h2>Followups</h2>
+<table>
+<tr><th>ID</th><th>Followup</th></tr>
+<tr><td id="L-1">L-1</td><td>Create the Tailscale trust credential + <code>tag:status</code> owner, set the two repo secrets, run the workflow once.</td></tr>
+<tr><td id="L-2">L-2</td><td>More hosts: add <code>--host name</code> to the workflow; the page renders every host in the file.</td></tr>
+<tr><td id="L-3">L-3</td><td>Towel battery level would need Tailscale SSH from tag:status; not done.</td></tr>
+</table>
+</body>
+</html>

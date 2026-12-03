@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>status · thite.site</title>
+  <meta name="description" content="Is towel up? Tailnet pings from GitHub Actions every five minutes.">
+  <link rel="icon" href="data:,">
+  <style>
+    @font-face {
+      font-family: "et-book";
+      src: url("../assets/fonts/et-book-roman-line-figures.woff") format("woff");
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "et-book";
+      src: url("../assets/fonts/et-book-bold-line-figures.woff") format("woff");
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    :root {
+      color-scheme: light;
+      --ink: #2d251e;
+      --muted: #716657;
+      --paper: #fbf8ef;
+      --field: #f1eadc;
+      --line: #d8c8aa;
+      --soft-line: rgba(138, 108, 68, .18);
+      --up: #456f44;
+      --down: #a4452c;
+      --unknown: #8a7d68;
+      --empty: rgba(138, 108, 68, .14);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { background: var(--field); }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 14% 8%, rgba(255, 255, 255, .72), transparent 28rem),
+        linear-gradient(90deg, rgba(112, 82, 42, .022) 1px, transparent 1px),
+        linear-gradient(var(--paper), var(--field));
+      background-size: auto, 30px 30px, auto;
+      min-height: 100vh;
+      color: var(--ink);
+      font: 17px/1.56 et-book, Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      font-kerning: normal;
+      text-rendering: optimizeLegibility;
+    }
+
+    a { color: inherit; }
+
+    .page {
+      width: min(1000px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: clamp(36px, 7vw, 82px) 0 76px;
+    }
+
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 20px;
+      margin-bottom: clamp(42px, 7vw, 72px);
+      padding-bottom: clamp(20px, 4vw, 34px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    h1, h2, p { margin: 0; }
+
+    h1 {
+      font-size: clamp(3.4rem, 13vw, 8rem);
+      line-height: .82;
+      letter-spacing: -.025em;
+      font-weight: 400;
+    }
+
+    .back { color: var(--muted); text-decoration: none; white-space: nowrap; }
+    .back:hover { color: var(--ink); }
+
+    .host + .host { margin-top: clamp(46px, 8vw, 84px); }
+
+    .host-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 20px;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h2 {
+      font-size: clamp(1.9rem, 5vw, 3.3rem);
+      line-height: .95;
+      letter-spacing: -.01em;
+      font-weight: 400;
+    }
+
+    .state {
+      color: var(--state, var(--unknown));
+      font-size: clamp(1.9rem, 5vw, 3.3rem);
+      line-height: .95;
+      font-weight: 700;
+    }
+
+    .state::before {
+      content: "";
+      display: inline-block;
+      width: .32em;
+      height: .32em;
+      margin-right: .3em;
+      vertical-align: .18em;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .state.up::before { animation: breathe 2.4s ease-in-out infinite; }
+
+    @keyframes breathe { 50% { opacity: .35; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .state.up::before { animation: none; }
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      margin: 0;
+      border-bottom: 1px solid var(--soft-line);
+    }
+
+    .facts div { padding: .86rem 0; }
+    .facts dt { color: var(--muted); font-size: .86em; }
+    .facts dd { margin: 0; font-variant-numeric: tabular-nums; }
+
+    .strip-head {
+      display: flex;
+      justify-content: space-between;
+      margin: 1.4rem 0 .5rem;
+      color: var(--muted);
+      font-size: .86em;
+    }
+
+    .strip {
+      display: grid;
+      grid-template-columns: repeat(96, 1fr);
+      gap: 2px;
+      height: 34px;
+    }
+
+    .strip span { border-radius: 1px; background: var(--empty); }
+    .strip .up { background: var(--up); }
+    .strip .down { background: var(--down); }
+    .strip .mixed { background: linear-gradient(var(--down) 50%, var(--up) 50%); }
+
+    .note {
+      margin-top: .9rem;
+      color: var(--muted);
+      font-size: .86em;
+    }
+
+    .empty {
+      padding: 1rem 0;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--soft-line);
+    }
+
+    footer {
+      margin-top: clamp(46px, 8vw, 84px);
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .86em;
+    }
+
+    @media (max-width: 680px) {
+      body { font-size: 16px; }
+      .page { width: calc(100% - 32px); padding-top: 24px; }
+      .hero { margin-bottom: 34px; }
+      .strip { gap: 1px; height: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <h1>status</h1>
+      <a class="back" href="../">thite.site</a>
+    </header>
+
+    <div id="hosts" aria-live="polite"><p class="empty">Checking the tailnet…</p></div>
+
+    <footer>
+      A GitHub Action joins the tailnet every five minutes, runs <code>tailscale ping</code>,
+      and writes the result to the <a href="https://github.com/anishthite/thite.site/tree/status">status branch</a>.
+      <span id="run"></span>
+    </footer>
+  </main>
+
+  <script>
+    const SOURCE = 'https://raw.githubusercontent.com/anishthite/thite.site/status/status.json';
+    const STALE_MS = 30 * 60 * 1000; // scheduled runs slip; past this the answer is "don't know"
+    const SLOT_MS = 15 * 60 * 1000;
+    const SLOTS = 96; // 24 h of 15-minute slots
+
+    const hostsNode = document.querySelector('#hosts');
+    const runNode = document.querySelector('#run');
+    const esc = (value = '') => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    function ago(iso) {
+      if (!iso) return '—';
+      const s = Math.max(0, (Date.now() - Date.parse(iso)) / 1000);
+      if (s < 90) return 'just now';
+      if (s < 5400) return `${Math.round(s / 60)} min ago`;
+      if (s < 172800) return `${Math.round(s / 3600)} h ago`;
+      return `${Math.round(s / 86400)} days ago`;
+    }
+
+    function uptime(history, ms) {
+      const since = Date.now() - ms;
+      const rows = history.filter(r => Date.parse(r.t) >= since && r.state !== 'unknown');
+      if (!rows.length) return '—';
+      const pct = 100 * rows.filter(r => r.state === 'up').length / rows.length;
+      return `${pct >= 99.95 ? '100' : pct.toFixed(1)}%`;
+    }
+
+    function strip(history) {
+      const end = Math.ceil(Date.now() / SLOT_MS) * SLOT_MS;
+      const slots = Array.from({ length: SLOTS }, () => ({ up: 0, down: 0 }));
+      for (const row of history) {
+        const i = SLOTS - 1 - Math.floor((end - Date.parse(row.t)) / SLOT_MS);
+        if (i >= 0 && i < SLOTS && (row.state === 'up' || row.state === 'down')) slots[i][row.state]++;
+      }
+      return slots.map((s, i) => {
+        const cls = s.up && s.down ? 'mixed' : s.up ? 'up' : s.down ? 'down' : '';
+        const at = new Date(end - (SLOTS - i) * SLOT_MS).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+        const label = cls ? `${at}: ${s.up} up, ${s.down} down` : `${at}: no checks`;
+        return `<span class="${cls}" title="${esc(label)}"></span>`;
+      }).join('');
+    }
+
+    function describe(name, entry, generatedAt) {
+      const cur = entry.current || {};
+      const stale = !generatedAt || Date.now() - Date.parse(generatedAt) > STALE_MS;
+      const state = stale ? 'unknown' : cur.state;
+      const word = { up: 'up', down: 'down' }[state] || (stale ? 'stale' : 'unknown');
+      const color = { up: 'var(--up)', down: 'var(--down)' }[state] || 'var(--unknown)';
+
+      let note = '';
+      if (stale) note = `No check has landed for ${ago(generatedAt).replace(' ago', '')}, so this says nothing about ${esc(name)} right now.`;
+      else if (cur.state === 'down') note = cur.control_online
+        ? `Tailscale's coordination server still lists ${esc(name)} online, but it sent no pong.`
+        : `Tailscale's coordination server lists ${esc(name)} offline${cur.last_seen ? ` (last seen ${esc(ago(cur.last_seen))})` : ''}.`;
+      else if (cur.state === 'unknown') note = `The check could not run: ${esc(cur.error || 'unknown error')}.`;
+
+      const route = cur.state === 'up' ? (cur.route === 'direct' ? 'direct' : `relay ${esc((cur.via || '').replace(/^DERP\((.*)\)$/, '$1'))}`) : '—';
+      return `
+        <section class="host" aria-label="${esc(name)}">
+          <div class="host-head">
+            <h2>${esc(name)}</h2>
+            <span class="state ${esc(state)}" style="--state:${color}">${word}</span>
+          </div>
+          <dl class="facts">
+            <div><dt>Ping</dt><dd>${cur.state === 'up' && cur.ms != null ? `${esc(cur.ms)} ms` : '—'}</dd></div>
+            <div><dt>Route</dt><dd>${route}</dd></div>
+            <div><dt>Checked</dt><dd>${esc(ago(cur.t))}</dd></div>
+            <div><dt>Up, 24 h</dt><dd>${uptime(entry.history || [], 864e5)}</dd></div>
+            <div><dt>Up, 7 days</dt><dd>${uptime(entry.history || [], 6048e5)}</dd></div>
+          </dl>
+          <div class="strip-head"><span>24 hours ago</span><span>now</span></div>
+          <div class="strip" role="img" aria-label="${esc(name)} checks over the last 24 hours">${strip(entry.history || [])}</div>
+          ${note ? `<p class="note">${note}</p>` : ''}
+        </section>`;
+    }
+
+    async function load() {
+      try {
+        const response = await fetch(`${SOURCE}?t=${Math.floor(Date.now() / 60000)}`, { cache: 'no-store' });
+        if (response.status === 404) throw new Error('no checks have run yet');
+        if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
+        const data = await response.json();
+        const names = Object.keys(data.hosts || {}).sort();
+        hostsNode.innerHTML = names.length
+          ? names.map(n => describe(n, data.hosts[n], data.generated_at)).join('')
+          : '<p class="empty">No hosts in the status file yet.</p>';
+        runNode.innerHTML = data.run_url ? `<a href="${esc(data.run_url)}">Latest run</a>, ${esc(ago(data.generated_at))}.` : '';
+      } catch (error) {
+        hostsNode.innerHTML = `<p class="empty">Status unavailable: ${esc(error.message)}.</p>`;
+      }
+    }
+
+    load();
+    setInterval(load, 60 * 1000);
+  </script>
+</body>
+</html>

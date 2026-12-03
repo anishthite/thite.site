@@ -1,0 +1,57 @@
+name: Tailnet status
+
+# Joins the tailnet as an ephemeral tag:status node, pings the hosts below, and
+# force-pushes a one-commit `status` branch holding status.json. status/index.html
+# reads that file from raw.githubusercontent.com, so checks never redeploy Pages
+# or add commits to main.
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write # Tailscale workload identity federation
+
+concurrency:
+  group: tailnet-status
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Load previous status
+        run: git fetch --depth=1 origin status && git show FETCH_HEAD:status.json > status.json || echo '{}' > status.json
+
+      - name: Join tailnet
+        uses: tailscale/github-action@v4
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          audience: ${{ secrets.TS_AUDIENCE }}
+          tags: tag:status
+          hostname: thite-status
+          log-mode: quiet
+
+      - name: Ping hosts
+        run: >-
+          python3 scripts/tailnet_status.py
+          --host towel
+          --file status.json
+          --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
+      - name: Publish status branch
+        run: |
+          dir=$(mktemp -d)
+          cp status.json "$dir/"
+          cd "$dir"
+          git init -q -b status
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add status.json
+          git commit -qm "Tailnet status $(date -u +%FT%TZ)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" status
