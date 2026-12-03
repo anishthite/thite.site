@@ -2,6 +2,8 @@ anika.thite.site
 anish.thite.site
 atlas.thite.site
 humor.thite.site
+infra.thite.site
+lights.thite.site
 mahesh.thite.site
 mulaney.thite.site
 redditbot.thite.site

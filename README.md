@@ -11,3 +11,7 @@ python3 -m http.server 8000
 
 `data/manual-hosts.txt` pins DNS records that certificate transparency misses.
 The GitHub Action refreshes `data/subdomains.json` once a day and commits changes.
+
+## Look
+
+`index.html` uses the terminal artifact style (Ioskeley Mono, kitty palette, light/dark from the system), inlined by `~/.agents/skills/terminal-artifact-style/inline.py`.

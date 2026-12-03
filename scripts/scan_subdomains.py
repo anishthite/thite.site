@@ -147,6 +147,12 @@ def request_url(url: str, timeout: int) -> tuple[int, str, bytes, str]:
 def classify(status: int, final_url: str) -> str:
     if status in {401, 403} or "cloudflareaccess.com" in final_url:
         return "protected"
+    # An app that bounces anonymous visitors to its own sign-in page is locked too.
+    if urllib.parse.urlsplit(final_url).path.rstrip("/").endswith(("/login", "/signin", "/sign-in")):
+        return "protected"
+    # Nothing served at the root: the host answers but there's no app.
+    if status in {404, 410}:
+        return "offline"
     # ponytail: LinkedIn returns non-standard 999 after valid redirects; add a state if more bot walls matter.
     if 200 <= status < 500 or status == 999:
         return "online"
@@ -247,6 +253,8 @@ def self_test() -> None:
     assert classify(403, "https://example.com") == "protected"
     assert classify(200, "https://x.cloudflareaccess.com/login") == "protected"
     assert classify(502, "https://example.com") == "offline"
+    assert classify(404, "https://figments.thite.site") == "offline"
+    assert classify(200, "https://photos.thite.site/login") == "protected"
     assert classify(999, "https://www.linkedin.com/in/example") == "online"
     assert parse_manual_hosts("#x\nAnish.Thite.Site.\nnope.example\n", "thite.site") == {"anish.thite.site": {"manual"}}
 
