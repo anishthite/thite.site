@@ -170,12 +170,6 @@ button.primary { border-color: var(--blue); color: var(--blue-ink); }
     header h1 { margin: 0; }
     .lead { color: var(--muted); margin: 4px 0 0; }
 
-    .pickers { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
-    .picker { display: flex; align-items: baseline; gap: 8px; color: var(--muted); }
-    .picker select { padding: 2px 6px; background: var(--bg); color: var(--fg); }
-    .picker kbd { font-size: .8em; }
-    .theme-origin { color: var(--muted); font-size: .85em; margin: 6px 0 0; min-height: 1.3em; }
-
     h2 { margin: 36px 0 8px; }
     h2 .muted { font-weight: 400; }
 
@@ -203,23 +197,12 @@ button.primary { border-color: var(--blue); color: var(--blue-ink); }
 
     .empty { color: var(--muted); padding: 6px 4px; border-bottom: 1px solid var(--line); }
 
-    /* ---------- paper looks (ported from PaperCompositor) ---------- */
-    html[data-paper="original"] { filter: url(#paper-original); }
-    html[data-paper="soft"] { filter: url(#paper-soft); }
-    html[data-paper="dots"] { filter: url(#paper-dots); }
-    /* the layer is its own stacking context, so it must multiply onto the page as a whole */
-    #paper-texture { position: fixed; inset: 0; pointer-events: none; z-index: 10; display: none; mix-blend-mode: multiply; }
-    html[data-paper="soft"] #paper-texture, html[data-paper="dots"] #paper-texture { display: block; }
-    #paper-texture div { position: absolute; inset: 0; mix-blend-mode: multiply; background-repeat: repeat; image-rendering: pixelated; }
-    #paper-texture .vignette { mix-blend-mode: normal; background: radial-gradient(farthest-corner at 50% 50%, transparent 55%, rgb(0 0 0 / .04)); }
     footer { margin-top: 40px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85em; }
     footer p { margin: 0; }
 
     @media (max-width: 560px) {
       .row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 2px; }
       .row .note { grid-column: 1 / -1; grid-row: 2; }
-      .picker kbd { display: none; }
-      .pickers { align-items: flex-start; }
     }
   </style>
 </head>
@@ -230,17 +213,7 @@ button.primary { border-color: var(--blue); color: var(--blue-ink); }
         <h1>thite.site</h1>
         <p class="lead prompt" id="summary">scanning…</p>
       </div>
-      <div class="pickers">
-        <label class="picker">theme <select id="theme" aria-label="color theme"></select> <span><kbd>[</kbd> <kbd>]</kbd></span></label>
-        <label class="picker">paper <select id="paper" aria-label="paper look">
-          <option value="off">off</option>
-          <option value="original">original paper</option>
-          <option value="soft">soft reading</option>
-          <option value="dots">surface dots</option>
-        </select> <span><kbd>p</kbd></span></label>
-      </div>
     </header>
-    <p class="theme-origin" id="theme-origin"></p>
 
     <section aria-labelledby="applications-title">
       <h2 id="applications-title">applications <span class="muted" id="applications-count"></span></h2>
@@ -253,129 +226,13 @@ button.primary { border-color: var(--blue); color: var(--blue-ink); }
     </section>
 
     <footer>
-      <p>Paper looks are ported from <a href="https://github.com/anishthite/PaperCompositor">PaperCompositor</a>: Original Paper after crutchcorn's <a href="https://github.com/crutchcorn/eink_slang">eink_slang</a> (generated paper grain stands in for its texture), Soft Reading and Surface Dots after snes19xx's <a href="https://github.com/snes19xx/surface-dots">surface-dots</a> reading mode.</p>
       <p>Hosts come from certificate transparency plus <code>data/manual-hosts.txt</code>, rescanned daily. open = serves a page, locked = asks for sign-in, cold = nothing served.</p>
     </footer>
   </main>
 
-  <div id="paper-texture" aria-hidden="true"><div class="grain"></div><div class="fibers"></div><div class="dither"></div><div class="vignette"></div></div>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <!-- Original Paper: GBA correction, then BT.709 gray ×0.95 + 0.05 black lift (eink_slang preset), then an overlay of paper grain. -->
-      <filter id="paper-original" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
-        <feColorMatrix type="matrix" values=".845 .17 -.015 0 0  .09 .68 .23 0 0  .16 .085 .755 0 0  0 0 0 1 0"/>
-        <feColorMatrix type="matrix" result="ink" values=".20197 .67944 .06859 0 .05  .20197 .67944 .06859 0 .05  .20197 .67944 .06859 0 .05  0 0 0 1 0"/>
-        <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" seed="11" result="noise"/>
-        <feColorMatrix in="noise" type="matrix" result="paper" values=".28 0 0 0 .36  .28 0 0 0 .36  .28 0 0 0 .36  0 0 0 0 1"/>
-        <feBlend in="ink" in2="paper" mode="overlay"/>
-      </filter>
-      <!-- Soft Reading: BT.601 gray with the gentle 1.18·g − 0.09 tone, then cream paper / charcoal ink. -->
-      <filter id="paper-soft" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
-        <feColorMatrix type="matrix" values=".35282 .69266 .13452 0 -.09  .35282 .69266 .13452 0 -.09  .35282 .69266 .13452 0 -.09  0 0 0 1 0"/>
-        <feColorMatrix type="matrix" values=".84 0 0 0 .10  0 .82 0 0 .10  0 0 .74 0 .12  0 0 0 1 0"/>
-      </filter>
-      <!-- Surface Dots: BT.601 gray, the source gamma/S-curve/midtone lookup, then cream paper / charcoal ink. -->
-      <filter id="paper-dots" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
-        <feColorMatrix type="matrix" values=".299 .587 .114 0 0  .299 .587 .114 0 0  .299 .587 .114 0 0  0 0 0 1 0"/>
-        <feComponentTransfer id="dots-tone"><feFuncR type="table"/><feFuncG type="table"/><feFuncB type="table"/></feComponentTransfer>
-        <feColorMatrix type="matrix" values=".84 0 0 0 .10  0 .82 0 0 .10  0 0 .74 0 .12  0 0 0 1 0"/>
-      </filter>
-    </defs>
-  </svg>
-  <script type="application/json" id="themes">{"kitty-deep":{"label":"kitty deep","origin":"kitty themes/dark.conf.bak","dark":true,"tokens":{"bg":"#05070B","surface":"#0F1116","fg":"#C8D6E5","strong":"#E1E8F1","muted":"#919CA8","faint":"#5D646D","line":"#1E2227","line-strong":"#383D44","selection":"#1D334F","focus":"#5AA4FF","blue":"#5AA4FF","blue-ink":"#5AA4FF","green":"#35C28A","green-ink":"#35C28A","yellow":"#F2B04C","yellow-ink":"#F2B04C","red":"#E85B5B","red-ink":"#E85B5B","magenta":"#C77DFF","magenta-ink":"#C77DFF","cyan":"#3FD3FF","cyan-ink":"#3FD3FF"}},"github-dark":{"label":"github dark","origin":"alacritty current_theme.yml","dark":true,"tokens":{"bg":"#0d1117","surface":"#161B21","fg":"#c9d1d9","strong":"#E1E6EA","muted":"#949BA3","faint":"#62676E","line":"#252A30","line-strong":"#3E4349","selection":"#223B58","focus":"#58a6ff","blue":"#58a6ff","blue-ink":"#58a6ff","green":"#3fb950","green-ink":"#3fb950","yellow":"#d29922","yellow-ink":"#d29922","red":"#ff7b72","red-ink":"#ff7b72","magenta":"#bc8cff","magenta-ink":"#bc8cff","cyan":"#39c5cf","cyan-ink":"#39c5cf"}},"github-light":{"label":"github light","origin":"alacritty theme.toml (active)","dark":false,"tokens":{"bg":"#ffffff","surface":"#F4F4F5","fg":"#24292f","strong":"#14171A","muted":"#616569","faint":"#9C9FA1","line":"#E3E3E4","line-strong":"#C6C7C9","selection":"#BAD5F5","focus":"#0969da","blue":"#0969da","blue-ink":"#0969da","green":"#1a7f37","green-ink":"#1a7f37","yellow":"#9a6700","yellow-ink":"#9a6700","red":"#cf222e","red-ink":"#cf222e","magenta":"#8250df","magenta-ink":"#8250df","cyan":"#1b7c83","cyan-ink":"#1b7c83"}},"ayu-dark":{"label":"ayu dark","origin":"alacritty current_theme.yml.old","dark":true,"tokens":{"bg":"#0A0E14","surface":"#12161C","fg":"#B3B1AD","strong":"#D5D4D2","muted":"#848382","faint":"#565759","line":"#202328","line-strong":"#36383C","selection":"#1E3F54","focus":"#53BDFA","blue":"#53BDFA","blue-ink":"#53BDFA","green":"#91B362","green-ink":"#91B362","yellow":"#F9AF4F","yellow-ink":"#F9AF4F","red":"#EA6C73","red-ink":"#EA6C73","magenta":"#FAE994","magenta-ink":"#FAE994","cyan":"#90E1C6","cyan-ink":"#90E1C6"}},"ayu-light":{"label":"ayu light","origin":"alacritty light.yml","dark":false,"tokens":{"bg":"#FAFAFA","surface":"#F2F2F3","fg":"#5C6166","strong":"#333538","muted":"#6D7072","faint":"#B3B5B7","line":"#E5E6E7","line-strong":"#D1D2D4","selection":"#C4E0F4","focus":"#399EE6","blue":"#399EE6","blue-ink":"#2B78AF","green":"#86B300","green-ink":"#5B7A00","yellow":"#F2AE49","yellow-ink":"#91682C","red":"#F51818","red-ink":"#E11616","magenta":"#A37ACC","magenta-ink":"#8262A3","cyan":"#4CBF99","cyan-ink":"#317A62"}},"nerv-os":{"label":"nerv-os","origin":"alacritty current_theme.yml.n","dark":true,"tokens":{"bg":"#0A0810","surface":"#151219","fg":"#E0D8CC","strong":"#EEEAE3","muted":"#A49E97","faint":"#6A6665","line":"#262328","line-strong":"#423E41","selection":"#092A2D","focus":"#088078","blue":"#088078","blue-ink":"#1C8A83","green":"#409820","green-ink":"#409820","yellow":"#F4B000","yellow-ink":"#F4B000","red":"#A00010","red-ink":"#C25C66","magenta":"#7E5AB3","magenta-ink":"#8D6EBC","cyan":"#0A9E98","cyan-ink":"#0A9E98"}},"seti":{"label":"seti","origin":"ghostty config (active)","dark":true,"tokens":{"bg":"#111213","surface":"#1A1B1C","fg":"#cacecd","strong":"#E2E4E4","muted":"#969999","faint":"#646767","line":"#292A2B","line-strong":"#414343","selection":"#1F3B49","focus":"#43a5d5","blue":"#43a5d5","blue-ink":"#43a5d5","green":"#8ec43d","green-ink":"#8ec43d","yellow":"#e0c64f","yellow-ink":"#e0c64f","red":"#c22832","red-ink":"#D15C63","magenta":"#8b57b5","magenta-ink":"#996BBE","cyan":"#8ec43d","cyan-ink":"#8ec43d"}},"flexoki":{"label":"flexoki","origin":"alacritty themes collection","dark":true,"tokens":{"bg":"#282726","surface":"#333230","fg":"#FFFCF0","strong":"#FFFDF7","muted":"#C3C0B7","faint":"#898781","line":"#444340","line-strong":"#605E5B","selection":"#26364A","focus":"#205EA6","blue":"#205EA6","blue-ink":"#6792C2","green":"#66800B","green-ink":"#85993C","yellow":"#AD8301","yellow-ink":"#B0880B","red":"#AF3029","red-ink":"#CC7B76","magenta":"#A02F6F","magenta-ink":"#C27AA3","cyan":"#24837B","cyan-ink":"#509C95"}},"gruvbox-material-medium-dark":{"label":"gruvbox material dark","origin":"alacritty themes collection","dark":true,"tokens":{"bg":"#282828","surface":"#31302E","fg":"#d4be98","strong":"#E7DBC6","muted":"#A49479","faint":"#756C5A","line":"#3E3C37","line-strong":"#554F45","selection":"#404E4A","focus":"#7daea3","blue":"#7daea3","blue-ink":"#7daea3","green":"#a9b665","green-ink":"#a9b665","yellow":"#d8a657","yellow-ink":"#d8a657","red":"#ea6962","red-ink":"#ea6962","magenta":"#d3869b","magenta-ink":"#d3869b","cyan":"#89b482","cyan-ink":"#89b482"}},"gruvbox-material-medium-light":{"label":"gruvbox material light","origin":"alacritty themes collection","dark":false,"tokens":{"bg":"#fbf1c7","surface":"#F4E8C0","fg":"#654735","strong":"#38271D","muted":"#78644F","faint":"#B8A485","line":"#E8DBB4","line-strong":"#D4C5A1","selection":"#C8CDB1","focus":"#45707a","blue":"#45707a","blue-ink":"#45707a","green":"#6c782e","green-ink":"#68732C","yellow":"#b47109","yellow-ink":"#975F08","red":"#c14a4a","red-ink":"#B94747","magenta":"#945e80","magenta-ink":"#8E5A7B","cyan":"#4c7a5d","cyan-ink":"#497559"}},"rose-pine":{"label":"rose pine","origin":"alacritty themes collection","dark":true,"tokens":{"bg":"#191724","surface":"#23212E","fg":"#e0def4","strong":"#EEEDF9","muted":"#A8A6BA","faint":"#737182","line":"#33313F","line-strong":"#4D4B5A","selection":"#3E4B56","focus":"#9ccfd8","blue":"#9ccfd8","blue-ink":"#9ccfd8","green":"#31748f","green-ink":"#528AA1","yellow":"#f6c177","yellow-ink":"#f6c177","red":"#eb6f92","red-ink":"#eb6f92","magenta":"#c4a7e7","magenta-ink":"#c4a7e7","cyan":"#ebbcba","cyan-ink":"#ebbcba"}},"rose-pine-dawn":{"label":"rose pine dawn","origin":"alacritty themes collection","dark":false,"tokens":{"bg":"#faf4ed","surface":"#F2ECE7","fg":"#575279","strong":"#302D43","muted":"#706B81","faint":"#B1ABB9","line":"#E5DFDE","line-strong":"#D0CACF","selection":"#CCD9D7","focus":"#56949f","blue":"#56949f","blue-ink":"#45767F","green":"#286983","green-ink":"#286983","yellow":"#ea9d34","yellow-ink":"#966421","red":"#b4637a","red-ink":"#9E576B","magenta":"#907aa9","magenta-ink":"#79668E","cyan":"#d7827e","cyan-ink":"#9B5E5B"}},"kanagawa-wave":{"label":"kanagawa wave","origin":"alacritty themes collection","dark":true,"tokens":{"bg":"#1f1f28","surface":"#28282F","fg":"#dcd7ba","strong":"#ECE9D9","muted":"#A7A391","faint":"#74726A","line":"#38373B","line-strong":"#504F4E","selection":"#3A4259","focus":"#7e9cd8","blue":"#7e9cd8","blue-ink":"#7e9cd8","green":"#76946a","green-ink":"#76946a","yellow":"#c0a36e","yellow-ink":"#c0a36e","red":"#c34043","red-ink":"#D16E70","magenta":"#957fb8","magenta-ink":"#957fb8","cyan":"#6a9589","cyan-ink":"#6a9589"}},"everforest-dark":{"label":"everforest dark","origin":"alacritty themes collection","dark":true,"tokens":{"bg":"#2d353b","surface":"#353C41","fg":"#d3c6aa","strong":"#E7E0D0","muted":"#A59D8B","faint":"#78766D","line":"#434849","line-strong":"#585B58","selection":"#445B5D","focus":"#7fbbb3","blue":"#7fbbb3","blue-ink":"#7fbbb3","green":"#a7c080","green-ink":"#a7c080","yellow":"#dbbc7f","yellow-ink":"#dbbc7f","red":"#e67e80","red-ink":"#e67e80","magenta":"#d699b6","magenta-ink":"#d699b6","cyan":"#83c092","cyan-ink":"#83c092"}},"everforest-light":{"label":"everforest light","origin":"alacritty themes collection","dark":false,"tokens":{"bg":"#fdf6e3","surface":"#F5EFDD","fg":"#5c6a72","strong":"#333A3F","muted":"#686E6F","faint":"#B5B7B0","line":"#E8E4D4","line-strong":"#D3D2C6","selection":"#C6DBDB","focus":"#3a94c5","blue":"#3a94c5","blue-ink":"#2E769E","green":"#8da101","green-ink":"#667401","yellow":"#dfa000","yellow-ink":"#8F6600","red":"#f85552","red-ink":"#C64442","magenta":"#df69ba","magenta-ink":"#A9508D","cyan":"#35a77c","cyan-ink":"#287F5E"}},"tokyo-night":{"label":"tokyo night","origin":"alacritty themes collection","dark":true,"tokens":{"bg":"#1a1b26","surface":"#21222F","fg":"#a9b1d6","strong":"#D0D4E8","muted":"#8187A5","faint":"#5A5E75","line":"#2D2E3D","line-strong":"#3F4254","selection":"#354161","focus":"#7aa2f7","blue":"#7aa2f7","blue-ink":"#7aa2f7","green":"#9ece6a","green-ink":"#9ece6a","yellow":"#e0af68","yellow-ink":"#e0af68","red":"#f7768e","red-ink":"#f7768e","magenta":"#ad8ee6","magenta-ink":"#ad8ee6","cyan":"#449dab","cyan-ink":"#449dab"}},"catppuccin-mocha":{"label":"catppuccin mocha","origin":"alacritty themes collection","dark":true,"tokens":{"bg":"#1E1E2E","surface":"#272738","fg":"#CDD6F4","strong":"#E4E8F9","muted":"#9CA2BD","faint":"#6D7187","line":"#353648","line-strong":"#4C4E61","selection":"#3C4867","focus":"#89B4FA","blue":"#89B4FA","blue-ink":"#89B4FA","green":"#A6E3A1","green-ink":"#A6E3A1","yellow":"#F9E2AF","yellow-ink":"#F9E2AF","red":"#F38BA8","red-ink":"#F38BA8","magenta":"#F5C2E7","magenta-ink":"#F5C2E7","cyan":"#94E2D5","cyan-ink":"#94E2D5"}},"catppuccin-latte":{"label":"catppuccin latte","origin":"alacritty themes collection","dark":false,"tokens":{"bg":"#EFF1F5","surface":"#E7E9EE","fg":"#4C4F69","strong":"#2A2B3A","muted":"#666879","faint":"#A6A8B6","line":"#DADCE3","line-strong":"#C5C7D1","selection":"#B4CAF5","focus":"#1E66F5","blue":"#1E66F5","blue-ink":"#1D62EB","green":"#40A02B","green-ink":"#317A21","yellow":"#DF8E1D","yellow-ink":"#986114","red":"#D20F39","red-ink":"#D20F39","magenta":"#EA76CB","magenta-ink":"#9F508A","cyan":"#179299","cyan-ink":"#12757A"}},"nord":{"label":"nord","origin":"alacritty themes collection","dark":true,"tokens":{"bg":"#2E3440","surface":"#363C48","fg":"#D8DEE9","strong":"#EAEDF3","muted":"#A8AEBA","faint":"#7A808C","line":"#444A56","line-strong":"#5A606C","selection":"#455364","focus":"#81A1C1","blue":"#81A1C1","blue-ink":"#81A1C1","green":"#A3BE8C","green-ink":"#A3BE8C","yellow":"#EBCB8B","yellow-ink":"#EBCB8B","red":"#BF616A","red-ink":"#D18D94","magenta":"#B48EAD","magenta-ink":"#B793B0","cyan":"#88C0D0","cyan-ink":"#88C0D0"}},"solarized-light":{"label":"solarized light","origin":"alacritty themes collection","dark":false,"tokens":{"bg":"#fdf6e3","surface":"#F5EFDD","fg":"#586e75","strong":"#303D40","muted":"#667070","faint":"#B3B9B2","line":"#E8E4D5","line-strong":"#D2D3C6","selection":"#C1D8DE","focus":"#268bd2","blue":"#268bd2","blue-ink":"#2075B0","green":"#859900","green-ink":"#657400","yellow":"#b58900","yellow-ink":"#8A6800","red":"#dc322f","red-ink":"#D3302D","magenta":"#d33682","magenta-ink":"#C23278","cyan":"#2aa198","cyan-ink":"#207A74"}},"vesper":{"label":"vesper","origin":"alacritty themes collection","dark":true,"tokens":{"bg":"#101010","surface":"#1C1C1C","fg":"#ffffff","strong":"#FFFFFF","muted":"#BCBCBC","faint":"#7C7C7C","line":"#2F2F2F","line-strong":"#4E4E4E","selection":"#3C3945","focus":"#aca1cf","blue":"#aca1cf","blue-ink":"#aca1cf","green":"#90b99f","green-ink":"#90b99f","yellow":"#e6b99d","yellow-ink":"#e6b99d","red":"#f5a191","red-ink":"#f5a191","magenta":"#e29eca","magenta-ink":"#e29eca","cyan":"#ea83a5","cyan-ink":"#ea83a5"}},"oxocarbon":{"label":"oxocarbon","origin":"alacritty themes collection","dark":true,"tokens":{"bg":"#1b1b1b","surface":"#262626","fg":"#ffffff","strong":"#FFFFFF","muted":"#BFBFBF","faint":"#828282","line":"#393939","line-strong":"#565656","selection":"#22455B","focus":"#33b1ff","blue":"#33b1ff","blue-ink":"#33b1ff","green":"#42be65","green-ink":"#42be65","yellow":"#ff7eb6","yellow-ink":"#ff7eb6","red":"#ee5396","red-ink":"#ee5396","magenta":"#be95ff","magenta-ink":"#be95ff","cyan":"#3ddbd9","cyan-ink":"#3ddbd9"}},"alabaster":{"label":"alabaster","origin":"alacritty themes collection","dark":false,"tokens":{"bg":"#F7F7F7","surface":"#EEEEEE","fg":"#434343","strong":"#252525","muted":"#707070","faint":"#A6A6A6","line":"#E0E0E0","line-strong":"#C8C8C8","selection":"#C0CCE8","focus":"#325CC0","blue":"#325CC0","blue-ink":"#325CC0","green":"#448C27","green-ink":"#3C7B22","yellow":"#CB9000","yellow-ink":"#926800","red":"#AA3731","red-ink":"#AA3731","magenta":"#7A3E9D","magenta-ink":"#7A3E9D","cyan":"#0083B2","cyan-ink":"#0079A4"}},"papercolor-light":{"label":"papercolor light","origin":"alacritty themes collection","dark":false,"tokens":{"bg":"#eeeeee","surface":"#E6E6E6","fg":"#444444","strong":"#252525","muted":"#666666","faint":"#A2A2A2","line":"#D8D8D8","line-strong":"#C2C2C2","selection":"#ABD1DC","focus":"#0087af","blue":"#0087af","blue-ink":"#007193","green":"#008700","green-ink":"#007C00","yellow":"#5f8700","yellow-ink":"#547700","red":"#af0000","red-ink":"#af0000","magenta":"#878787","magenta-ink":"#6C6C6C","cyan":"#005f87","cyan-ink":"#005f87"}}}</script>
   <script>
     const $ = s => document.querySelector(s);
     const esc = (v = '') => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-
-    // ---------- themes ----------
-    const THEMES = JSON.parse($('#themes').textContent);
-    const LOCAL = ['kitty-deep', 'github-dark', 'github-light', 'ayu-dark', 'ayu-light', 'nerv-os', 'seti'];
-    const order = ['kitty', ...LOCAL, ...Object.keys(THEMES).filter(id => !LOCAL.includes(id))];
-    const root = document.documentElement;
-    const picker = $('#theme');
-
-    picker.innerHTML =
-      `<option value="kitty">kitty (auto)</option>` +
-      `<optgroup label="local">${LOCAL.filter(id => THEMES[id]).map(id => `<option value="${id}">${esc(THEMES[id].label)}</option>`).join('')}</optgroup>` +
-      `<optgroup label="alacritty collection">${order.filter(id => id !== 'kitty' && !LOCAL.includes(id)).map(id => `<option value="${id}">${esc(THEMES[id].label)}</option>`).join('')}</optgroup>`;
-
-    function applyTheme(id) {
-      const theme = THEMES[id];
-      for (const prop of [...root.style]) if (prop.startsWith('--')) root.style.removeProperty(prop);
-      if (!theme) {
-        id = 'kitty';
-        delete root.dataset.theme;
-        $('#theme-origin').textContent = '';
-      } else {
-        root.dataset.theme = theme.dark ? 'dark' : 'light';
-        for (const [k, v] of Object.entries(theme.tokens)) root.style.setProperty(`--${k}`, v);
-        $('#theme-origin').textContent = `theme: ${theme.label} · from ${theme.origin}`;
-      }
-      picker.value = id;
-      localStorage.setItem('thite-theme', id);
-    }
-
-    picker.addEventListener('change', () => applyTheme(picker.value));
-    document.addEventListener('keydown', e => {
-      if (e.target.closest('input, select, textarea') || e.metaKey || e.ctrlKey || e.altKey) return;
-      if (e.key !== '[' && e.key !== ']') return;
-      const i = order.indexOf(picker.value);
-      applyTheme(order[(i + (e.key === ']' ? 1 : order.length - 1)) % order.length]);
-    });
-    applyTheme(new URLSearchParams(location.search).get('theme') || localStorage.getItem('thite-theme') || 'kitty');
-
-    // ---------- paper looks ----------
-    // Constants and tile hashes from PaperCompositor src/ReadingGraph.h.
-    const smooth = (lo, hi, v) => { const t = Math.min(1, Math.max(0, (v - lo) / (hi - lo))); return t * t * (3 - 2 * t); };
-    const dotsTone = v => { const g = smooth(.08, .92, Math.pow(v, 1.2)); return g + .1 * smooth(.3, .5, g) * (1 - smooth(.5, .7, g)); };
-    const table = Array.from({ length: 256 }, (_, i) => dotsTone(i / 255).toFixed(4)).join(' ');
-    document.querySelectorAll('#dots-tone > *').forEach(f => f.setAttribute('tableValues', table));
-
-    function hash(x, y) {
-      let n = (Math.imul(x, 374761393) + Math.imul(y, 668265263) + 0x9e3779b9) >>> 0;
-      n = Math.imul(n ^ (n >>> 13), 1274126177) >>> 0;
-      return (n ^ (n >>> 16)) >>> 0;
-    }
-    const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
-    function tile(kind) {
-      const c = document.createElement('canvas'); c.width = c.height = 256;
-      const ctx = c.getContext('2d'); const img = ctx.createImageData(256, 256);
-      const depth = [.035, .0175, .025][kind];
-      for (let y = 0; y < 256; y++) for (let x = 0; x < 256; x++) {
-        const noise = kind === 2 ? BAYER[(y % 4) * 4 + x % 4] / 16 - .5
-          : ((kind === 1 ? hash(x >> 3, y >> 1) : hash(x, y)) & 65535) / 65535 - .5;
-        const v = Math.round(255 * (1 - (noise + .5) * depth)), i = (y * 256 + x) * 4;
-        img.data[i] = img.data[i + 1] = img.data[i + 2] = v; img.data[i + 3] = 255;
-      }
-      ctx.putImageData(img, 0, 0);
-      return c.toDataURL();
-    }
-    let tilesReady = false;
-    function paintTiles() {
-      if (tilesReady) return;
-      const size = `${256 / devicePixelRatio}px`; // one tile texel per device pixel, like the native tiles
-      ['grain', 'fibers', 'dither'].forEach((k, i) => {
-        const el = document.querySelector(`#paper-texture .${k}`);
-        el.style.backgroundImage = `url(${tile(i)})`; el.style.backgroundSize = `${size} ${size}`;
-      });
-      tilesReady = true;
-    }
-
-    const PAPERS = ['off', 'original', 'soft', 'dots'];
-    const paperPicker = $('#paper');
-    function applyPaper(id) {
-      if (!PAPERS.includes(id)) id = 'off';
-      if (id === 'off') delete root.dataset.paper; else root.dataset.paper = id;
-      if (id === 'soft' || id === 'dots') paintTiles();
-      paperPicker.value = id;
-      localStorage.setItem('thite-paper', id);
-    }
-    paperPicker.addEventListener('change', () => applyPaper(paperPicker.value));
-    document.addEventListener('keydown', e => {
-      if (e.key !== 'p' || e.target.closest('input, select, textarea') || e.metaKey || e.ctrlKey || e.altKey) return;
-      applyPaper(PAPERS[(PAPERS.indexOf(paperPicker.value) + 1) % PAPERS.length]);
-    });
-    applyPaper(new URLSearchParams(location.search).get('paper') || localStorage.getItem('thite-paper') || 'off');
 
     // ---------- hosts ----------
     const personNames = new Set(['anika', 'anish', 'mahesh', 'sheetal']);
