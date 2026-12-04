@@ -15,3 +15,7 @@ The GitHub Action refreshes `data/subdomains.json` once a day and commits change
 ## Look
 
 `index.html` uses the terminal artifact style (Ioskeley Mono, kitty palette, light/dark from the system), inlined by `~/.agents/skills/terminal-artifact-style/inline.py`.
+
+## Categories
+
+Hosts are grouped by the `groups` list at the top of the script in `index.html` (people, games, toys, gifts, old models, reading & study, tools, home). A host whose prefix isn't listed shows under "other" until it's added to a group.
