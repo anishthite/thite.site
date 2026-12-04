@@ -171,11 +171,9 @@ button.primary { border-color: var(--blue); color: var(--blue-ink); }
     nav.jump { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 20px 0 0; color: var(--muted); }
     nav.jump a { color: var(--muted); text-decoration: none; }
     nav.jump a:hover, nav.jump a:focus-visible { color: var(--strong); }
-    nav.jump .n { color: var(--faint); }
 
     section { margin-top: 44px; scroll-margin-top: 16px; }
     section h2 { display: flex; align-items: baseline; gap: 10px; margin: 0 0 4px; }
-    section h2 .count { color: var(--faint); font-weight: 400; font-size: .85em; }
     .blurb { color: var(--muted); margin: 0 0 12px; font-size: .9em; }
 
     .rows { border-top: 1px solid var(--line-strong); }
@@ -301,14 +299,14 @@ button.primary { border-color: var(--blue); color: var(--blue-ink); }
       const shown = groups.filter(g => byGroup.get(g.id).length);
 
       $('#jump').innerHTML = shown.map(g =>
-        `<a href="#${g.id}">${esc(g.title)} <span class="n">${byGroup.get(g.id).length}</span></a>`).join('');
+        `<a href="#${g.id}">${esc(g.title)}</a>`).join('');
 
       $('#groups').innerHTML = shown.map(g => {
         const pos = order(g);
         const list = byGroup.get(g.id).slice().sort((a, b) =>
           (pos.get(prefix(a.host)) ?? 1e9) - (pos.get(prefix(b.host)) ?? 1e9) || a.host.localeCompare(b.host));
         return `<section id="${g.id}" aria-labelledby="${g.id}-title">
-            <h2 id="${g.id}-title">${esc(g.title)} <span class="count">${list.length}</span></h2>
+            <h2 id="${g.id}-title">${esc(g.title)}</h2>
             <p class="blurb">${esc(g.blurb)}</p>
             <div class="rows">${list.map(r => renderRow(r, g.id)).join('')}</div>
           </section>`;
