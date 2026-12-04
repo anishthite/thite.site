@@ -167,7 +167,6 @@ button.primary { border-color: var(--blue); color: var(--blue-ink); }
 <!-- terminal-style:end -->
   <style>
     header h1 { margin: 0; }
-    .lead { color: var(--muted); margin: 6px 0 0; }
 
     nav.jump { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 20px 0 0; color: var(--muted); }
     nav.jump a { color: var(--muted); text-decoration: none; }
@@ -219,7 +218,6 @@ button.primary { border-color: var(--blue); color: var(--blue-ink); }
   <main>
     <header>
       <h1>thite.site</h1>
-      <p class="lead prompt" id="summary">scanning…</p>
       <nav class="jump" id="jump" aria-label="Categories"></nav>
     </header>
 
@@ -323,26 +321,15 @@ button.primary { border-color: var(--blue); color: var(--blue-ink); }
       }).join('');
     }
 
-    function ago(iso) {
-      const s = (Date.now() - Date.parse(iso)) / 1000;
-      if (!(s >= 0)) return 'recently';
-      if (s < 5400) return `${Math.max(1, Math.round(s / 60))}m ago`;
-      if (s < 172800) return `${Math.round(s / 3600)}h ago`;
-      return `${Math.round(s / 86400)}d ago`;
-    }
-
     async function boot() {
       try {
         const res = await fetch('data/subdomains.json', { cache: 'no-store' });
         if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
         const data = await res.json();
         const rows = data.hosts || [];
-        const open = rows.filter(r => r.state === 'online').length;
-        $('#summary').textContent = `${rows.length} hosts · ${open} open · scanned ${ago(data.generated_at)}`;
         render(rows);
       } catch (error) {
-        $('#summary').textContent = `data/subdomains.json failed: ${error.message}`;
-        $('#groups').innerHTML = '';
+        $('#groups').innerHTML = `<p class="empty">data/subdomains.json failed: ${esc(error.message)}</p>`;
       }
     }
 
