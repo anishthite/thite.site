@@ -235,23 +235,17 @@ button.primary { border-color: var(--blue); color: var(--blue-ink); }
     // ---------- categories ----------
     // Each host prefix belongs to one group; anything unlisted falls into "other".
     const groups = [
-      { id: 'people', title: 'people', blurb: 'Personal pages for the family.',
-        hosts: ['anika', 'anish', 'mahesh', 'sheetal'] },
-      { id: 'games', title: 'games', blurb: 'Card and board games against Jev.',
-        hosts: ['blackjack', 'chess', 'poker'] },
-      { id: 'toys', title: 'toys', blurb: 'Small visual pieces to look at.',
-        hosts: ['dither-planet', 'night'] },
-      { id: 'gifts', title: 'gifts', blurb: 'Pages made for someone.',
-        hosts: ['mom', 'mom2026'] },
+      { id: 'play', title: 'games & toys', blurb: 'Games against Jev, visual toys and pages made for Mom.',
+        hosts: ['blackjack', 'chess', 'poker', 'dither-planet', 'night', 'mom', 'mom2026'] },
       { id: 'models', title: 'old models', blurb: 'GPT-2 era language models, 2019–22.',
         hosts: ['atlas', 'humor', 'mulaney', 'redditbot'] },
-      { id: 'reading', title: 'reading & study', blurb: 'Links, the library and practice sets.',
-        hosts: ['links', 'curius-links', 'curius-graph', 'lib', 'library', 'leetcode'] },
-      { id: 'tools', title: 'tools', blurb: 'Work apps and status pages.',
-        hosts: ['make', 'make-api', 'infra', 'board', 'changelog'] },
-      { id: 'home', title: 'home', blurb: 'Private household things, behind a sign-in.',
-        hosts: ['lights', 'photos', 'party'] },
+      { id: 'tools', title: 'tools & reading', blurb: 'Work apps, status, links and the library.',
+        hosts: ['make', 'make-api', 'infra', 'links', 'curius-links', 'curius-graph', 'leetcode', 'lib', 'library'] },
+      { id: 'private', title: 'private', blurb: 'Household and personal pages behind a sign-in.',
+        hosts: ['photos', 'lights', 'party', 'board', 'changelog'] },
       { id: 'other', title: 'other', blurb: 'Everything else, including new hosts.', hosts: [] },
+      { id: 'people', title: 'people', blurb: 'Personal pages for the family.',
+        hosts: ['anika', 'anish', 'mahesh', 'sheetal'] },
     ];
 
     const labels = { online: 'open', protected: 'locked', offline: 'cold' };

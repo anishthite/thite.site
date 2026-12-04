@@ -18,4 +18,4 @@ The GitHub Action refreshes `data/subdomains.json` once a day and commits change
 
 ## Categories
 
-Hosts are grouped by the `groups` list at the top of the script in `index.html` (people, games, toys, gifts, old models, reading & study, tools, home). A host whose prefix isn't listed shows under "other" until it's added to a group.
+Hosts are grouped by the `groups` list at the top of the script in `index.html` (games & toys, old models, tools & reading, private, other, people). A host whose prefix isn't listed shows under "other" until it's added to a group.
