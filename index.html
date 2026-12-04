@@ -179,7 +179,7 @@ button.primary { border-color: var(--blue); color: var(--blue-ink); }
     .rows { border-top: 1px solid var(--line-strong); }
     .row {
       display: grid;
-      grid-template-columns: 25ch minmax(0, 1fr) 8ch;
+      grid-template-columns: 25ch minmax(0, 1fr);
       gap: 20px;
       align-items: baseline;
       padding: 11px 6px;
@@ -193,12 +193,7 @@ button.primary { border-color: var(--blue); color: var(--blue-ink); }
     .row .host { color: var(--strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .row .host .zone { color: var(--faint); }
     .row .note { color: var(--muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-    .row .state { text-align: right; white-space: nowrap; font-size: .9em; }
-    .row .state .dot { margin-right: .4em; }
-    .open { color: var(--green-ink); }
-    .locked { color: var(--magenta-ink); }
-    .cold { color: var(--muted); }
-    .cold .dot { background: transparent; border: 1px solid currentColor; }
+    .row .lock { width: .8em; height: .8em; margin-left: .5em; vertical-align: -.05em; color: var(--magenta-ink); }
 
     .empty { color: var(--muted); padding: 11px 6px; border-bottom: 1px solid var(--line); }
 
@@ -207,8 +202,8 @@ button.primary { border-color: var(--blue); color: var(--blue-ink); }
 
     @media (max-width: 560px) {
       section { margin-top: 36px; }
-      .row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 2px; padding: 10px 4px; }
-      .row .note { grid-column: 1 / -1; grid-row: 2; -webkit-line-clamp: 3; }
+      .row { grid-template-columns: minmax(0, 1fr); row-gap: 2px; padding: 10px 4px; }
+      .row .note { -webkit-line-clamp: 3; }
     }
   </style>
 </head>
@@ -222,7 +217,7 @@ button.primary { border-color: var(--blue); color: var(--blue-ink); }
     <div id="groups" aria-live="polite"><p class="empty">loading…</p></div>
 
     <footer>
-      <p>Hosts come from certificate transparency plus <code>data/manual-hosts.txt</code>, rescanned daily. open = serves a page, locked = asks for sign-in, cold = nothing served. New hosts land in “other” until they get a category.</p>
+      <p>Hosts come from certificate transparency plus <code>data/manual-hosts.txt</code>, rescanned daily. A lock marks a page behind a sign-in. New hosts land in “other” until they get a category.</p>
     </footer>
   </main>
 
@@ -233,24 +228,23 @@ button.primary { border-color: var(--blue); color: var(--blue-ink); }
     // ---------- categories ----------
     // Each host prefix belongs to one group; anything unlisted falls into "other".
     const groups = [
-      { id: 'play', title: 'games & toys', blurb: 'Games against Jev, visual toys and pages made for Mom.',
-        hosts: ['blackjack', 'chess', 'poker', 'dither-planet', 'night', 'mom', 'mom2026'] },
-      { id: 'models', title: 'old models', blurb: 'GPT-2 era language models, 2019–22.',
-        hosts: ['atlas', 'humor', 'mulaney', 'redditbot'] },
-      { id: 'tools', title: 'tools & reading', blurb: 'Work apps, status, links and the library.',
+      { id: 'fun', title: 'fun', blurb: 'Games against Jev, visual toys and GPT-2 era language models.',
+        hosts: ['blackjack', 'chess', 'poker', 'dither-planet', 'night', 'atlas', 'humor', 'mulaney', 'redditbot'] },
+      { id: 'serious', title: 'serious', blurb: 'Work apps, status, links and the library.',
         hosts: ['make', 'make-api', 'infra', 'links', 'curius-links', 'curius-graph', 'leetcode', 'lib', 'library'] },
-      { id: 'private', title: 'private', blurb: 'Household and personal pages behind a sign-in.',
-        hosts: ['photos', 'lights', 'party', 'board', 'changelog'] },
+      { id: 'private', title: 'private', blurb: 'Household pages and pages made for Mom.',
+        hosts: ['mom', 'mom2026', 'photos', 'lights', 'party', 'board', 'changelog'] },
       { id: 'other', title: 'other', blurb: 'Everything else, including new hosts.', hosts: [] },
       { id: 'people', title: 'people', blurb: 'Personal pages for the family.',
         hosts: ['anika', 'anish', 'mahesh', 'sheetal'] },
     ];
 
-    const labels = { online: 'open', protected: 'locked', offline: 'cold' };
+    // Hosts left off the index entirely.
+    const hidden = new Set(['thite.site', 'figments.thite.site']);
+    const LOCK = '<svg class="lock" viewBox="0 0 16 16" aria-label="locked" role="img"><title>behind a sign-in</title><rect x="3" y="7" width="10" height="7.5" rx="1.5" fill="currentColor"/><path d="M5.25 7V5a2.75 2.75 0 0 1 5.5 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
     const notes = {
       'board.thite.site': 'A private board.',
       'changelog.thite.site': 'A private changelog.',
-      'figments.thite.site': 'Nothing served at the root right now.',
       'infra.thite.site': 'Is towel up? Tailnet status, checked every minute.',
       'lib.thite.site': 'The shorter path into Anish’s library.',
       'library.thite.site': 'A full-name mirror for the same library.',
@@ -260,14 +254,13 @@ button.primary { border-color: var(--blue); color: var(--blue-ink); }
       'make.thite.site': 'The web app for Spanner Projects.',
       'mom2026.thite.site': 'A small Mother’s Day page.',
       'party.thite.site': 'A private party page.',
-      'photos.thite.site': 'A private photo library.',
-      'thite.site': 'The root index you are reading.'
+      'photos.thite.site': 'A private photo library.'
     };
 
     const ZONE = '.thite.site';
     const prefix = host => String(host || '').split('.')[0];
     const groupOf = new Map(groups.flatMap(g => g.hosts.map(h => [h, g.id])));
-    const groupFor = row => row.host === 'thite.site' ? 'other' : (groupOf.get(prefix(row.host)) || 'other');
+    const groupFor = row => groupOf.get(prefix(row.host)) || 'other';
 
     function rowNote(row, group) {
       if (notes[row.host]) return notes[row.host];
@@ -283,18 +276,16 @@ button.primary { border-color: var(--blue); color: var(--blue-ink); }
     }
 
     function renderRow(row, group) {
-      const label = labels[row.state] || row.state || 'unknown';
       const note = rowNote(row, group);
       return `<a class="row" href="${esc(row.url || `https://${row.host}`)}" target="_blank" rel="noreferrer">
-          <span class="host">${hostLabel(row.host)}</span>
+          <span class="host">${hostLabel(row.host)}${row.state === 'protected' ? LOCK : ''}</span>
           <span class="note" title="${esc(note)}">${esc(note)}</span>
-          <span class="state ${esc(label)}"><span class="dot"></span>${esc(label)}</span>
         </a>`;
     }
 
     function render(rows) {
       const byGroup = new Map(groups.map(g => [g.id, []]));
-      rows.forEach(r => byGroup.get(groupFor(r)).push(r));
+      rows.filter(r => !hidden.has(r.host)).forEach(r => byGroup.get(groupFor(r)).push(r));
       const order = g => new Map(g.hosts.map((h, i) => [h, i]));
       const shown = groups.filter(g => byGroup.get(g.id).length);
 
