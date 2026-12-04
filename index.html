@@ -166,67 +166,67 @@ button.primary { border-color: var(--blue); color: var(--blue-ink); }
 </style>
 <!-- terminal-style:end -->
   <style>
-    header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
     header h1 { margin: 0; }
-    .lead { color: var(--muted); margin: 4px 0 0; }
+    .lead { color: var(--muted); margin: 6px 0 0; }
 
-    h2 { margin: 36px 0 8px; }
-    h2 .muted { font-weight: 400; }
+    nav.jump { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 20px 0 0; color: var(--muted); }
+    nav.jump a { color: var(--muted); text-decoration: none; }
+    nav.jump a:hover, nav.jump a:focus-visible { color: var(--strong); }
+    nav.jump .n { color: var(--faint); }
+
+    section { margin-top: 44px; scroll-margin-top: 16px; }
+    section h2 { display: flex; align-items: baseline; gap: 10px; margin: 0 0 4px; }
+    section h2 .count { color: var(--faint); font-weight: 400; font-size: .85em; }
+    .blurb { color: var(--muted); margin: 0 0 12px; font-size: .9em; }
 
     .rows { border-top: 1px solid var(--line-strong); }
     .row {
       display: grid;
-      grid-template-columns: minmax(0, 26ch) minmax(0, 1fr) 8ch;
-      gap: 16px;
-      padding: 6px 4px;
+      grid-template-columns: 25ch minmax(0, 1fr) 8ch;
+      gap: 20px;
+      align-items: baseline;
+      padding: 11px 6px;
       border-bottom: 1px solid var(--line);
       color: var(--fg);
       text-decoration: none;
-      line-height: 1.3;
+      line-height: 1.45;
       transition: background-color 120ms;
     }
     .row:hover, .row:focus-visible { background: var(--surface); }
-    .row .host { color: var(--strong); overflow-wrap: anywhere; }
-    .row .note { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .row .state { text-align: right; white-space: nowrap; }
+    .row .host { color: var(--strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .row .host .zone { color: var(--faint); }
+    .row .note { color: var(--muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+    .row .state { text-align: right; white-space: nowrap; font-size: .9em; }
     .row .state .dot { margin-right: .4em; }
     .open { color: var(--green-ink); }
     .locked { color: var(--magenta-ink); }
     .cold { color: var(--muted); }
     .cold .dot { background: transparent; border: 1px solid currentColor; }
 
-    .empty { color: var(--muted); padding: 6px 4px; border-bottom: 1px solid var(--line); }
+    .empty { color: var(--muted); padding: 11px 6px; border-bottom: 1px solid var(--line); }
 
-    footer { margin-top: 40px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85em; }
+    footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85em; line-height: 1.6; }
     footer p { margin: 0; }
 
     @media (max-width: 560px) {
-      .row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 2px; }
-      .row .note { grid-column: 1 / -1; grid-row: 2; }
+      section { margin-top: 36px; }
+      .row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 2px; padding: 10px 4px; }
+      .row .note { grid-column: 1 / -1; grid-row: 2; -webkit-line-clamp: 3; }
     }
   </style>
 </head>
 <body>
   <main>
     <header>
-      <div>
-        <h1>thite.site</h1>
-        <p class="lead prompt" id="summary">scanning…</p>
-      </div>
+      <h1>thite.site</h1>
+      <p class="lead prompt" id="summary">scanning…</p>
+      <nav class="jump" id="jump" aria-label="Categories"></nav>
     </header>
 
-    <section aria-labelledby="applications-title">
-      <h2 id="applications-title">applications <span class="muted" id="applications-count"></span></h2>
-      <div id="applications" class="rows" aria-live="polite"><p class="empty">loading…</p></div>
-    </section>
-
-    <section aria-labelledby="people-title">
-      <h2 id="people-title">people <span class="muted" id="people-count"></span></h2>
-      <div id="people" class="rows" aria-live="polite"><p class="empty">loading…</p></div>
-    </section>
+    <div id="groups" aria-live="polite"><p class="empty">loading…</p></div>
 
     <footer>
-      <p>Hosts come from certificate transparency plus <code>data/manual-hosts.txt</code>, rescanned daily. open = serves a page, locked = asks for sign-in, cold = nothing served.</p>
+      <p>Hosts come from certificate transparency plus <code>data/manual-hosts.txt</code>, rescanned daily. open = serves a page, locked = asks for sign-in, cold = nothing served. New hosts land in “other” until they get a category.</p>
     </footer>
   </main>
 
@@ -234,44 +234,93 @@ button.primary { border-color: var(--blue); color: var(--blue-ink); }
     const $ = s => document.querySelector(s);
     const esc = (v = '') => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-    // ---------- hosts ----------
-    const personNames = new Set(['anika', 'anish', 'mahesh', 'sheetal']);
+    // ---------- categories ----------
+    // Each host prefix belongs to one group; anything unlisted falls into "other".
+    const groups = [
+      { id: 'people', title: 'people', blurb: 'Personal pages for the family.',
+        hosts: ['anika', 'anish', 'mahesh', 'sheetal'] },
+      { id: 'games', title: 'games', blurb: 'Card and board games against Jev.',
+        hosts: ['blackjack', 'chess', 'poker'] },
+      { id: 'toys', title: 'toys', blurb: 'Small visual pieces to look at.',
+        hosts: ['dither-planet', 'night'] },
+      { id: 'gifts', title: 'gifts', blurb: 'Pages made for someone.',
+        hosts: ['mom', 'mom2026'] },
+      { id: 'models', title: 'old models', blurb: 'GPT-2 era language models, 2019–22.',
+        hosts: ['atlas', 'humor', 'mulaney', 'redditbot'] },
+      { id: 'reading', title: 'reading & study', blurb: 'Links, the library and practice sets.',
+        hosts: ['links', 'curius-links', 'curius-graph', 'lib', 'library', 'leetcode'] },
+      { id: 'tools', title: 'tools', blurb: 'Work apps and status pages.',
+        hosts: ['make', 'make-api', 'infra', 'board', 'changelog'] },
+      { id: 'home', title: 'home', blurb: 'Private household things, behind a sign-in.',
+        hosts: ['lights', 'photos', 'party'] },
+      { id: 'other', title: 'other', blurb: 'Everything else, including new hosts.', hosts: [] },
+    ];
+
     const labels = { online: 'open', protected: 'locked', offline: 'cold' };
     const notes = {
-      'board.thite.site': 'A protected board behind Cloudflare Access.',
+      'board.thite.site': 'A private board.',
+      'changelog.thite.site': 'A private changelog.',
       'figments.thite.site': 'Nothing served at the root right now.',
       'infra.thite.site': 'Is towel up? Tailnet status, checked every minute.',
       'lib.thite.site': 'The shorter path into Anish’s library.',
       'library.thite.site': 'A full-name mirror for the same library.',
-      'lights.thite.site': 'Home lights, behind Cloudflare Access.',
+      'lights.thite.site': 'Home lights.',
       'links.thite.site': 'A personal link board.',
       'make-api.thite.site': 'The API host for Spanner Projects.',
       'make.thite.site': 'The web app for Spanner Projects.',
       'mom2026.thite.site': 'A small Mother’s Day page.',
+      'party.thite.site': 'A private party page.',
       'photos.thite.site': 'A private photo library.',
       'thite.site': 'The root index you are reading.'
     };
 
+    const ZONE = '.thite.site';
     const prefix = host => String(host || '').split('.')[0];
-    const isPerson = row => personNames.has(prefix(row.host));
+    const groupOf = new Map(groups.flatMap(g => g.hosts.map(h => [h, g.id])));
+    const groupFor = row => row.host === 'thite.site' ? 'other' : (groupOf.get(prefix(row.host)) || 'other');
 
-    function rowNote(row) {
+    function rowNote(row, group) {
       if (notes[row.host]) return notes[row.host];
       if (row.state === 'protected') return 'Behind a sign-in.';
-      if (isPerson(row)) return row.title && row.title !== row.host ? row.title : `A profile link for ${prefix(row.host)}.`;
+      if (group === 'people') return row.title && row.title !== row.host ? row.title : `A profile page for ${prefix(row.host)}.`;
       return row.description || (row.title && row.title !== row.host ? row.title : 'An application host on this domain.');
     }
 
-    function renderList(key, rows) {
-      $(`#${key}-count`).textContent = rows.length ? `· ${rows.length}` : '';
-      $(`#${key}`).innerHTML = rows.length ? rows.map(row => {
-        const label = labels[row.state] || row.state || 'unknown';
-        return `<a class="row" href="${esc(row.url || `https://${row.host}`)}" target="_blank" rel="noreferrer">
-            <span class="host">${esc(row.host)}</span>
-            <span class="note" title="${esc(rowNote(row))}">${esc(rowNote(row))}</span>
-            <span class="state ${esc(label)}"><span class="dot"></span>${esc(label)}</span>
-          </a>`;
-      }).join('') : `<p class="empty">none yet</p>`;
+    function hostLabel(host) {
+      return host.endsWith(ZONE)
+        ? `${esc(host.slice(0, -ZONE.length))}<span class="zone">${ZONE}</span>`
+        : esc(host);
+    }
+
+    function renderRow(row, group) {
+      const label = labels[row.state] || row.state || 'unknown';
+      const note = rowNote(row, group);
+      return `<a class="row" href="${esc(row.url || `https://${row.host}`)}" target="_blank" rel="noreferrer">
+          <span class="host">${hostLabel(row.host)}</span>
+          <span class="note" title="${esc(note)}">${esc(note)}</span>
+          <span class="state ${esc(label)}"><span class="dot"></span>${esc(label)}</span>
+        </a>`;
+    }
+
+    function render(rows) {
+      const byGroup = new Map(groups.map(g => [g.id, []]));
+      rows.forEach(r => byGroup.get(groupFor(r)).push(r));
+      const order = g => new Map(g.hosts.map((h, i) => [h, i]));
+      const shown = groups.filter(g => byGroup.get(g.id).length);
+
+      $('#jump').innerHTML = shown.map(g =>
+        `<a href="#${g.id}">${esc(g.title)} <span class="n">${byGroup.get(g.id).length}</span></a>`).join('');
+
+      $('#groups').innerHTML = shown.map(g => {
+        const pos = order(g);
+        const list = byGroup.get(g.id).slice().sort((a, b) =>
+          (pos.get(prefix(a.host)) ?? 1e9) - (pos.get(prefix(b.host)) ?? 1e9) || a.host.localeCompare(b.host));
+        return `<section id="${g.id}" aria-labelledby="${g.id}-title">
+            <h2 id="${g.id}-title">${esc(g.title)} <span class="count">${list.length}</span></h2>
+            <p class="blurb">${esc(g.blurb)}</p>
+            <div class="rows">${list.map(r => renderRow(r, g.id)).join('')}</div>
+          </section>`;
+      }).join('');
     }
 
     function ago(iso) {
@@ -287,15 +336,13 @@ button.primary { border-color: var(--blue); color: var(--blue-ink); }
         const res = await fetch('data/subdomains.json', { cache: 'no-store' });
         if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
         const data = await res.json();
-        const rows = (data.hosts || []).slice().sort((a, b) => a.host.localeCompare(b.host));
+        const rows = data.hosts || [];
         const open = rows.filter(r => r.state === 'online').length;
         $('#summary').textContent = `${rows.length} hosts · ${open} open · scanned ${ago(data.generated_at)}`;
-        renderList('applications', rows.filter(r => !isPerson(r)));
-        renderList('people', rows.filter(isPerson));
+        render(rows);
       } catch (error) {
         $('#summary').textContent = `data/subdomains.json failed: ${error.message}`;
-        $('#applications').innerHTML = '';
-        $('#people').innerHTML = '';
+        $('#groups').innerHTML = '';
       }
     }
 
