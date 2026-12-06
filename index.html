@@ -201,9 +201,12 @@ button.primary { border-color: var(--blue); color: var(--blue-ink); }
     footer p { margin: 0; }
 
     @media (max-width: 560px) {
-      section { margin-top: 36px; }
-      .row { grid-template-columns: minmax(0, 1fr); row-gap: 2px; padding: 10px 4px; }
-      .row .note { -webkit-line-clamp: 3; }
+      section { margin-top: 32px; }
+      .rows, .row, .empty { border: 0; }
+      .row { grid-template-columns: minmax(0, 1fr); row-gap: 0; padding: 8px 0; }
+      .row .note { -webkit-line-clamp: 1; font-size: .9em; }
+      .empty { padding: 8px 0; }
+      .blurb, .row .host .zone, footer { display: none; }
     }
   </style>
 </head>
