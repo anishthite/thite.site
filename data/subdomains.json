@@ -1,5 +1,5 @@
 {
-  "count": 31,
+  "count": 32,
   "domain": "thite.site",
   "generated_at": "2026-12-07T22:52:26Z",
   "hosts": [
@@ -234,6 +234,24 @@
       "status": 200,
       "title": "Dither Planet",
       "url": "https://dither-planet.thite.site"
+    },
+    {
+      "checked_at": "2026-12-07T22:53:59Z",
+      "description": "A daily Fermi estimation puzzle. Six guesses. Orders of magnitude matter.",
+      "discovered_by": [
+        "manual"
+      ],
+      "error": "",
+      "final_url": "https://fermi.thite.site",
+      "host": "fermi.thite.site",
+      "ips": [
+        "104.21.52.152"
+      ],
+      "protocol": "https",
+      "state": "online",
+      "status": 200,
+      "title": "Fermi \u2014 daily estimation puzzle",
+      "url": "https://fermi.thite.site"
     },
     {
       "checked_at": "2026-12-07T22:52:27Z",

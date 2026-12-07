@@ -1,6 +1,7 @@
 anika.thite.site
 anish.thite.site
 atlas.thite.site
+fermi.thite.site
 humor.thite.site
 infra.thite.site
 lights.thite.site
