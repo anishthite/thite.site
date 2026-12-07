@@ -18,4 +18,18 @@ The GitHub Action refreshes `data/subdomains.json` once a day and commits change
 
 ## Categories
 
-Hosts are grouped by the `groups` list at the top of the script in `index.html` (games & toys, old models, tools & reading, private, other, people). A host whose prefix isn't listed shows under "other" until it's added to a group.
+Hosts are grouped by the `groups` list at the top of the script in `index.html` (fun, serious, private, other, people). A host whose prefix isn't listed shows under "other" until it's added to a group.
+
+## Private hosts
+
+A private host keeps its place in its group but shows as `*****` until you sign in with Cloudflare Access. This repo is public, so the names never go in it:
+
+- `data/private-hosts.json` (gitignored) is the list: `[{ "host": "x.thite.site", "group": "fun", "note": "…", "locked": true }]`. `group` is a group id from `index.html`; `locked` adds the lock icon.
+- The scan drops those hosts from `data/subdomains.json` and writes only a count per group. It refuses to run without the list.
+- `worker/` serves `library.thite.site/api/thite-index/*`, which returns the list to signed-in visitors. It shares the library’s Access application, so anyone allowed into the library sees the private names.
+
+After editing the list, run `scripts/sync_private_hosts.sh` (updates the GitHub and Worker secrets), then rescan. Don't also name the host in `index.html` or `data/manual-hosts.txt`.
+
+Deploy the Worker with `npx wrangler@4 deploy --config worker/wrangler.jsonc`.
+
+Tests: `node --test worker/test/*.test.js` and `python3 scripts/scan_subdomains.py --self-test`.

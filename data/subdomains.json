@@ -1,5 +1,5 @@
 {
-  "count": 32,
+  "count": 25,
   "domain": "thite.site",
   "generated_at": "2026-12-07T22:52:26Z",
   "hosts": [
@@ -108,48 +108,6 @@
       "status": 200,
       "title": "Blackjack with Jev",
       "url": "https://blackjack.thite.site"
-    },
-    {
-      "checked_at": "2026-12-07T22:52:27Z",
-      "description": "",
-      "discovered_by": [
-        "certspotter"
-      ],
-      "error": "",
-      "final_url": "https://athite.cloudflareaccess.com/cdn-cgi/access/login/board.thite.site",
-      "host": "board.thite.site",
-      "ips": [
-        "104.21.52.152",
-        "172.67.200.225",
-        "2606:4700:3032::ac43:c8e1",
-        "2606:4700:3033::6815:3498"
-      ],
-      "protocol": "https",
-      "state": "protected",
-      "status": 200,
-      "title": "Sign in \u30fb Cloudflare Access",
-      "url": "https://board.thite.site"
-    },
-    {
-      "checked_at": "2026-12-07T22:52:27Z",
-      "description": "",
-      "discovered_by": [
-        "certspotter"
-      ],
-      "error": "",
-      "final_url": "https://athite.cloudflareaccess.com/cdn-cgi/access/login/changelog.thite.site",
-      "host": "changelog.thite.site",
-      "ips": [
-        "104.21.52.152",
-        "172.67.200.225",
-        "2606:4700:3032::ac43:c8e1",
-        "2606:4700:3033::6815:3498"
-      ],
-      "protocol": "https",
-      "state": "protected",
-      "status": 200,
-      "title": "Sign in \u30fb Cloudflare Access",
-      "url": "https://changelog.thite.site"
     },
     {
       "checked_at": "2026-12-07T22:52:27Z",
@@ -383,28 +341,6 @@
     },
     {
       "checked_at": "2026-12-07T22:52:27Z",
-      "description": "",
-      "discovered_by": [
-        "certspotter",
-        "manual"
-      ],
-      "error": "",
-      "final_url": "https://lights.thite.site",
-      "host": "lights.thite.site",
-      "ips": [
-        "104.21.52.152",
-        "172.67.200.225",
-        "2606:4700:3032::ac43:c8e1",
-        "2606:4700:3033::6815:3498"
-      ],
-      "protocol": "https",
-      "state": "online",
-      "status": 200,
-      "title": "lights",
-      "url": "https://lights.thite.site"
-    },
-    {
-      "checked_at": "2026-12-07T22:52:27Z",
       "description": "Personal link board.",
       "discovered_by": [
         "certspotter"
@@ -487,46 +423,6 @@
     },
     {
       "checked_at": "2026-12-07T22:52:27Z",
-      "description": "A birthday matching game made with love.",
-      "discovered_by": [
-        "certspotter"
-      ],
-      "error": "",
-      "final_url": "https://mom.thite.site",
-      "host": "mom.thite.site",
-      "ips": [
-        "104.21.52.152",
-        "172.67.200.225",
-        "2606:4700:3032::ac43:c8e1",
-        "2606:4700:3033::6815:3498"
-      ],
-      "protocol": "https",
-      "state": "online",
-      "status": 200,
-      "title": "Happy Birthday!",
-      "url": "https://mom.thite.site"
-    },
-    {
-      "checked_at": "2026-12-07T22:52:27Z",
-      "description": "",
-      "discovered_by": [
-        "certspotter"
-      ],
-      "error": "",
-      "final_url": "https://mom2026.thite.site",
-      "host": "mom2026.thite.site",
-      "ips": [
-        "216.150.1.1",
-        "216.150.16.1"
-      ],
-      "protocol": "https",
-      "state": "online",
-      "status": 200,
-      "title": "For Mom \u2014 Mother's Day 2026",
-      "url": "https://mom2026.thite.site"
-    },
-    {
-      "checked_at": "2026-12-07T22:52:27Z",
       "description": "A GPT-2 Medium fine-tuned on John Mulaney stand-up transcripts continues the start of a bit. Fan-made, not affiliated.",
       "discovered_by": [
         "certspotter",
@@ -567,48 +463,6 @@
       "status": 200,
       "title": "Nocturne \u2014 Meteor Shower",
       "url": "https://night.thite.site"
-    },
-    {
-      "checked_at": "2026-12-07T22:52:27Z",
-      "description": "",
-      "discovered_by": [
-        "certspotter"
-      ],
-      "error": "",
-      "final_url": "https://athite.cloudflareaccess.com/cdn-cgi/access/login/party.thite.site",
-      "host": "party.thite.site",
-      "ips": [
-        "104.21.52.152",
-        "172.67.200.225",
-        "2606:4700:3032::ac43:c8e1",
-        "2606:4700:3033::6815:3498"
-      ],
-      "protocol": "https",
-      "state": "protected",
-      "status": 200,
-      "title": "Sign in \u30fb Cloudflare Access",
-      "url": "https://party.thite.site"
-    },
-    {
-      "checked_at": "2026-12-07T22:52:27Z",
-      "description": "",
-      "discovered_by": [
-        "certspotter"
-      ],
-      "error": "",
-      "final_url": "https://photos.thite.site/login",
-      "host": "photos.thite.site",
-      "ips": [
-        "104.21.52.152",
-        "172.67.200.225",
-        "2606:4700:3032::ac43:c8e1",
-        "2606:4700:3033::6815:3498"
-      ],
-      "protocol": "https",
-      "state": "protected",
-      "status": 200,
-      "title": "login \u00b7 photos",
-      "url": "https://photos.thite.site"
     },
     {
       "checked_at": "2026-12-07T22:52:27Z",
@@ -675,5 +529,8 @@
       "url": "https://sheetal.thite.site"
     }
   ],
+  "private": {
+    "private": 7
+  },
   "source_errors": []
 }

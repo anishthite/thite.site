@@ -172,6 +172,8 @@ button.primary { border-color: var(--blue); color: var(--blue-ink); }
     nav.jump a { color: var(--muted); text-decoration: none; }
     nav.jump a:hover, nav.jump a:focus-visible { color: var(--strong); }
 
+    nav.jump .auth { margin-left: auto; }
+
     section { margin-top: 44px; scroll-margin-top: 16px; }
     section h2 { display: flex; align-items: baseline; gap: 10px; margin: 0 0 4px; }
     .blurb { color: var(--muted); margin: 0 0 12px; font-size: .9em; }
@@ -220,7 +222,7 @@ button.primary { border-color: var(--blue); color: var(--blue-ink); }
     <div id="groups" aria-live="polite"><p class="empty">loading…</p></div>
 
     <footer>
-      <p>Hosts come from certificate transparency plus <code>data/manual-hosts.txt</code>, rescanned daily. A lock marks a page behind a sign-in. New hosts land in “other” until they get a category.</p>
+      <p>Hosts come from certificate transparency plus <code>data/manual-hosts.txt</code>, rescanned daily. A lock marks a page behind a sign-in; <code>*****</code> is a private one, named once you sign in. New hosts land in “other” until they get a category.</p>
     </footer>
   </main>
 
@@ -235,8 +237,7 @@ button.primary { border-color: var(--blue); color: var(--blue-ink); }
         hosts: ['blackjack', 'chess', 'poker', 'fermi', 'dither-planet', 'night', 'atlas', 'humor', 'mulaney', 'redditbot'] },
       { id: 'serious', title: 'serious', blurb: 'Work apps, status, links and the library.',
         hosts: ['make', 'make-api', 'infra', 'links', 'curius-links', 'curius-graph', 'leetcode', 'lib', 'library'] },
-      { id: 'private', title: 'private', blurb: 'Household pages and pages made for Mom.',
-        hosts: ['mom', 'mom2026', 'photos', 'lights', 'party', 'board', 'changelog'] },
+      { id: 'private', title: 'private', blurb: 'Household and family pages.', hosts: [] },
       { id: 'other', title: 'other', blurb: 'Everything else, including new hosts.', hosts: [] },
       { id: 'people', title: 'people', blurb: 'Personal pages for the family.',
         hosts: ['anika', 'anish', 'mahesh', 'sheetal'] },
@@ -246,26 +247,28 @@ button.primary { border-color: var(--blue); color: var(--blue-ink); }
     const hidden = new Set(['thite.site', 'figments.thite.site']);
     const LOCK = '<svg class="lock" viewBox="0 0 16 16" aria-label="locked" role="img"><title>behind a sign-in</title><rect x="3" y="7" width="10" height="7.5" rx="1.5" fill="currentColor"/><path d="M5.25 7V5a2.75 2.75 0 0 1 5.5 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
     const notes = {
-      'board.thite.site': 'A private board.',
-      'changelog.thite.site': 'A private changelog.',
       'infra.thite.site': 'Is towel up? Tailnet status, checked every minute.',
       'lib.thite.site': 'The shorter path into Anish’s library.',
       'library.thite.site': 'A full-name mirror for the same library.',
-      'lights.thite.site': 'Home lights.',
       'links.thite.site': 'A personal link board.',
       'make-api.thite.site': 'The API host for Spanner Projects.',
-      'make.thite.site': 'The web app for Spanner Projects.',
-      'mom2026.thite.site': 'A small Mother’s Day page.',
-      'party.thite.site': 'A private party page.',
-      'photos.thite.site': 'A private photo library.'
+      'make.thite.site': 'The web app for Spanner Projects.'
     };
+
+    // Private hosts: the public JSON only says how many each group has. Their names come from a
+    // Worker behind Cloudflare Access, which answers only for signed-in visitors.
+    // It sits on the library host to share that login.
+    const PRIVATE = 'https://library.thite.site/api/thite-index';
+    const MASK = '*****';
 
     const ZONE = '.thite.site';
     const prefix = host => String(host || '').split('.')[0];
     const groupOf = new Map(groups.flatMap(g => g.hosts.map(h => [h, g.id])));
-    const groupFor = row => groupOf.get(prefix(row.host)) || 'other';
+    const groupIds = new Set(groups.map(g => g.id));
+    const groupFor = row => (groupIds.has(row.group) && row.group) || groupOf.get(prefix(row.host)) || 'other';
 
     function rowNote(row, group) {
+      if (row.note) return row.note;
       if (notes[row.host]) return notes[row.host];
       if (row.state === 'protected') return 'Behind a sign-in.';
       if (group === 'people') return row.title && row.title !== row.host ? row.title : `A profile page for ${prefix(row.host)}.`;
@@ -279,26 +282,33 @@ button.primary { border-color: var(--blue); color: var(--blue-ink); }
     }
 
     function renderRow(row, group) {
+      if (row.masked) return `<a class="row" href="${PRIVATE}/login" aria-label="Private site, sign in to see it">
+          <span class="host">${MASK}<span class="zone">${ZONE}</span>${LOCK}</span>
+          <span class="note">Sign in to see this one.</span>
+        </a>`;
       const note = rowNote(row, group);
       return `<a class="row" href="${esc(row.url || `https://${row.host}`)}" target="_blank" rel="noreferrer">
-          <span class="host">${hostLabel(row.host)}${row.state === 'protected' ? LOCK : ''}</span>
+          <span class="host">${hostLabel(row.host)}${row.state === 'protected' || row.locked ? LOCK : ''}</span>
           <span class="note" title="${esc(note)}">${esc(note)}</span>
         </a>`;
     }
 
-    function render(rows) {
+    function render(rows, signedIn) {
       const byGroup = new Map(groups.map(g => [g.id, []]));
-      rows.filter(r => !hidden.has(r.host)).forEach(r => byGroup.get(groupFor(r)).push(r));
+      rows.filter(r => r.masked || !hidden.has(r.host)).forEach(r => byGroup.get(groupFor(r)).push(r));
       const order = g => new Map(g.hosts.map((h, i) => [h, i]));
       const shown = groups.filter(g => byGroup.get(g.id).length);
 
       $('#jump').innerHTML = shown.map(g =>
-        `<a href="#${g.id}">${esc(g.title)}</a>`).join('');
+        `<a href="#${g.id}">${esc(g.title)}</a>`).join('')
+        + (signedIn ? `<a class="auth" href="https://library.thite.site/cdn-cgi/access/logout">sign out</a>`
+                    : `<a class="auth" href="${PRIVATE}/login">sign in</a>`);
 
       $('#groups').innerHTML = shown.map(g => {
         const pos = order(g);
         const list = byGroup.get(g.id).slice().sort((a, b) =>
-          (pos.get(prefix(a.host)) ?? 1e9) - (pos.get(prefix(b.host)) ?? 1e9) || a.host.localeCompare(b.host));
+          isPrivate(a) - isPrivate(b) || (isPrivate(a) ? 0 :
+          (pos.get(prefix(a.host)) ?? 1e9) - (pos.get(prefix(b.host)) ?? 1e9) || a.host.localeCompare(b.host)));
         return `<section id="${g.id}" aria-labelledby="${g.id}-title">
             <h2 id="${g.id}-title">${esc(g.title)}</h2>
             <p class="blurb">${esc(g.blurb)}</p>
@@ -307,13 +317,31 @@ button.primary { border-color: var(--blue); color: var(--blue-ink); }
       }).join('');
     }
 
+    // Private rows go last in their group, in the order the private list gives them.
+    const isPrivate = row => Number(Boolean(row.masked || row.private));
+
+    // null when signed out: Access redirects to its login page, which fetch can't follow cross-origin.
+    async function privateRows() {
+      try {
+        const res = await fetch(`${PRIVATE}/hosts.json`, { credentials: 'include', cache: 'no-store' });
+        return res.ok ? (await res.json()).hosts.map(r => ({ ...r, private: true })) : null;
+      } catch {
+        return null;
+      }
+    }
+
     async function boot() {
+      const pending = privateRows();
       try {
         const res = await fetch('data/subdomains.json', { cache: 'no-store' });
         if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
         const data = await res.json();
         const rows = data.hosts || [];
-        render(rows);
+        const masked = Object.entries(data.private || {}).flatMap(([group, n]) =>
+          Array.from({ length: n }, () => ({ masked: true, group })));
+        render([...rows, ...masked], false);
+        const mine = await pending;
+        if (mine) render([...rows, ...mine], true);
       } catch (error) {
         $('#groups').innerHTML = `<p class="empty">data/subdomains.json failed: ${esc(error.message)}</p>`;
       }
