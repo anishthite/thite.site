@@ -8,3 +8,4 @@ mahesh.thite.site
 mulaney.thite.site
 redditbot.thite.site
 sheetal.thite.site
+slots.thite.site
