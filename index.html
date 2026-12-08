@@ -236,8 +236,8 @@ button.primary { border-color: var(--blue); color: var(--blue-ink); }
       { id: 'fun', title: 'fun', blurb: 'Games against Jev, visual toys and GPT-2 era language models.',
         hosts: ['blackjack', 'chess', 'poker', 'fermi', 'slots', 'london-pursuit', 'dither-planet', 'night', 'atlas', 'humor', 'mulaney', 'redditbot'] },
       { id: 'serious', title: 'serious', blurb: 'Work apps, status, links and the library.',
-        hosts: ['make', 'make-api', 'infra', 'links', 'curius-links', 'curius-graph', 'leetcode', 'negotiation-lab', 'sunsama-clone', 'lib', 'library'] },
-      { id: 'private', title: 'private', blurb: 'Household and family pages.', hosts: [] },
+        hosts: ['make', 'make-api', 'infra', 'curius-links', 'curius-graph', 'leetcode', 'negotiation-lab', 'sunsama-clone', 'lib', 'library'] },
+      { id: 'private', title: 'private', blurb: 'Household and family pages.', hosts: ['board', 'lights'] },
       { id: 'other', title: 'other', blurb: 'Everything else, including new hosts.', hosts: [] },
       { id: 'people', title: 'people', blurb: 'Personal pages for the family.',
         hosts: ['anika', 'anish', 'mahesh', 'sheetal'] },
@@ -247,10 +247,11 @@ button.primary { border-color: var(--blue); color: var(--blue-ink); }
     const hidden = new Set(['thite.site', 'figments.thite.site']);
     const LOCK = '<svg class="lock" viewBox="0 0 16 16" aria-label="locked" role="img"><title>behind a sign-in</title><rect x="3" y="7" width="10" height="7.5" rx="1.5" fill="currentColor"/><path d="M5.25 7V5a2.75 2.75 0 0 1 5.5 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
     const notes = {
+      'board.thite.site': 'A private board.',
+      'lights.thite.site': 'Home lights.',
       'infra.thite.site': 'Is towel up? Tailnet status, checked every minute.',
       'lib.thite.site': 'The shorter path into Anish’s library.',
       'library.thite.site': 'A full-name mirror for the same library.',
-      'links.thite.site': 'A personal link board.',
       'make-api.thite.site': 'The API host for Spanner Projects.',
       'make.thite.site': 'The web app for Spanner Projects.'
     };
