@@ -33,3 +33,7 @@ After editing the list, run `scripts/sync_private_hosts.sh` (updates the GitHub 
 Deploy the Worker with `npx wrangler@4 deploy --config worker/wrangler.jsonc`.
 
 Tests: `node --test worker/test/*.test.js` and `python3 scripts/scan_subdomains.py --self-test`.
+
+## Pages projects
+
+`pages-domains/` is a small Worker that serves a Cloudflare Pages project at `<project>.thite.site`. Add a route to its `wrangler.jsonc`, then deploy with `npx wrangler@4 deploy --config pages-domains/wrangler.jsonc`.
