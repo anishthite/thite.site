@@ -4,8 +4,11 @@ atlas.thite.site
 fermi.thite.site
 humor.thite.site
 infra.thite.site
+london-pursuit.thite.site
 mahesh.thite.site
 mulaney.thite.site
+negotiation-lab.thite.site
 redditbot.thite.site
 sheetal.thite.site
 slots.thite.site
+sunsama-clone.thite.site
