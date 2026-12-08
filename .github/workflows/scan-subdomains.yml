@@ -14,6 +14,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Refresh index data
+        env:
+          PRIVATE_HOSTS: ${{ secrets.PRIVATE_HOSTS }}
         run: python3 scripts/scan_subdomains.py --domain thite.site --output data/subdomains.json
       - name: Commit changes
         run: |

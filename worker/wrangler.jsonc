@@ -1,0 +1,19 @@
+{
+  "name": "thite-site-private",
+  "account_id": "38136d7e8e51d4450fd5687cdba2ce2a",
+  "main": "index.js",
+  "compatibility_date": "2026-11-01",
+  // Only reachable through the hostname Access protects.
+  "workers_dev": false,
+  "preview_urls": false,
+  // Lives on the library host to share its Access application (same login, same people).
+  // More specific than library-worker's /api/* route, so it wins for this path.
+  "routes": [{ "pattern": "library.thite.site/api/thite-index/*", "zone_name": "thite.site" }],
+  "vars": {
+    "INDEX_ORIGIN": "https://thite.site",
+    "ACCESS_TEAM_DOMAIN": "athite.cloudflareaccess.com",
+    // The library Access application, also in library/cloudflare-worker/wrangler.toml.
+    "ACCESS_AUD": "3f65ced3a65d692ac92f6f090cc866b2c673303d22f0d7249195bdceb9b622a5"
+  }
+  // PRIVATE_HOSTS is a secret: scripts/sync_private_hosts.sh
+}

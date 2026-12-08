@@ -1,2 +1,7 @@
 __pycache__/
 *.py[cod]
+# Real names of private hosts. Never commit: this repo and the site are public.
+data/private-hosts.json
+node_modules/
+.wrangler/
+.dev.vars

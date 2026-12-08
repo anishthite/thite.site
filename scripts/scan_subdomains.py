@@ -8,6 +8,7 @@ import concurrent.futures
 import datetime as dt
 import html
 import json
+import os
 import re
 import socket
 import sys
@@ -120,6 +121,37 @@ def read_manual_hosts(path: Path, domain: str) -> dict[str, set[str]]:
     return parse_manual_hosts(path.read_text(), domain) if path.exists() else {}
 
 
+def parse_private_hosts(text: str, domain: str) -> list[dict[str, Any]]:
+    rows = json.loads(text)
+    for row in rows:
+        host = clean_host(row["host"], domain)
+        if not host or not row.get("group"):
+            raise ValueError("every private host needs a host on the domain and a group")
+        row["host"] = host
+    return rows
+
+
+def load_private_hosts(path: Path, domain: str) -> list[dict[str, Any]]:
+    """Private hosts from $PRIVATE_HOSTS (CI) or the gitignored file. Raises if neither exists:
+    scanning without the list would publish every private name."""
+    text = os.environ.get("PRIVATE_HOSTS", "").strip() or (path.read_text() if path.exists() else "")
+    if not text:
+        raise SystemExit(f"no private host list: set PRIVATE_HOSTS or create {path} ([] if there are none)")
+    try:
+        return parse_private_hosts(text, domain)
+    except (ValueError, KeyError, TypeError, AttributeError):
+        # No traceback: CI logs are public and the message could quote the list.
+        raise SystemExit("private host list is malformed") from None
+
+
+def private_counts(private: list[dict[str, Any]]) -> dict[str, int]:
+    """All the public page learns: how many masked rows to draw in each group."""
+    counts: dict[str, int] = {}
+    for row in private:
+        counts[row["group"]] = counts.get(row["group"], 0) + 1
+    return counts
+
+
 def resolve_ips(host: str) -> list[str]:
     try:
         infos = socket.getaddrinfo(host, 443, proto=socket.IPPROTO_TCP)
@@ -217,7 +249,7 @@ def sort_key(host: str, domain: str) -> tuple[int, str]:
     return (0 if host == domain else 1, host)
 
 
-def scan(domain: str, output: Path, manual_hosts_path: Path, timeout: int, workers: int) -> dict[str, Any]:
+def scan(domain: str, output: Path, manual_hosts_path: Path, private: list[dict[str, Any]], timeout: int, workers: int) -> dict[str, Any]:
     generated_at = now_iso()
     discovered, errors = discover_hosts(domain, timeout)
     if not discovered:
@@ -232,6 +264,9 @@ def scan(domain: str, output: Path, manual_hosts_path: Path, timeout: int, worke
         discovered = {domain: {"seed"}}
         errors.append("using root-domain seed")
 
+    for row in private:
+        discovered.pop(row["host"], None)
+
     hosts = sorted(discovered, key=lambda host: sort_key(host, domain))
     with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
         rows = list(pool.map(lambda host: probe_host(host, discovered[host], timeout), hosts))
@@ -242,6 +277,7 @@ def scan(domain: str, output: Path, manual_hosts_path: Path, timeout: int, worke
         "count": len(rows),
         "source_errors": errors,
         "hosts": rows,
+        "private": private_counts(private),
     }
 
 
@@ -254,9 +290,12 @@ def self_test() -> None:
     assert classify(200, "https://x.cloudflareaccess.com/login") == "protected"
     assert classify(502, "https://example.com") == "offline"
     assert classify(404, "https://figments.thite.site") == "offline"
-    assert classify(200, "https://photos.thite.site/login") == "protected"
+    assert classify(200, "https://app.thite.site/login") == "protected"
     assert classify(999, "https://www.linkedin.com/in/example") == "online"
     assert parse_manual_hosts("#x\nAnish.Thite.Site.\nnope.example\n", "thite.site") == {"anish.thite.site": {"manual"}}
+    private = parse_private_hosts('[{"host": "A.thite.site", "group": "fun"}, {"host": "b.thite.site", "group": "fun"}]', "thite.site")
+    assert private[0]["host"] == "a.thite.site"
+    assert private_counts(private) == {"fun": 2}
 
 
 def main() -> int:
@@ -264,6 +303,8 @@ def main() -> int:
     parser.add_argument("--domain", default="thite.site")
     parser.add_argument("--output", default="data/subdomains.json", type=Path)
     parser.add_argument("--manual-hosts", default="data/manual-hosts.txt", type=Path)
+    parser.add_argument("--private-hosts", default="data/private-hosts.json", type=Path)
+    parser.add_argument("--check-private", action="store_true", help="validate the private host list and exit")
     parser.add_argument("--timeout", default=8, type=int)
     parser.add_argument("--workers", default=8, type=int)
     parser.add_argument("--self-test", action="store_true")
@@ -274,7 +315,12 @@ def main() -> int:
         print("self-test ok")
         return 0
 
-    data = scan(args.domain, args.output, args.manual_hosts, args.timeout, args.workers)
+    private = load_private_hosts(args.private_hosts, args.domain)
+    if args.check_private:
+        print(f"{len(private)} private hosts ok")
+        return 0
+
+    data = scan(args.domain, args.output, args.manual_hosts, private, args.timeout, args.workers)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
     print(f"wrote {data['count']} hosts to {args.output}")
