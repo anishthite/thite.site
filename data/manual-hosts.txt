@@ -1,9 +1,11 @@
 anika.thite.site
 anish.thite.site
 atlas.thite.site
+board.thite.site
 fermi.thite.site
 humor.thite.site
 infra.thite.site
+lights.thite.site
 london-pursuit.thite.site
 mahesh.thite.site
 mulaney.thite.site
