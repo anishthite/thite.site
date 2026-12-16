@@ -1,10 +1,10 @@
 {
   "count": 30,
   "domain": "thite.site",
-  "generated_at": "2026-12-16T04:19:42Z",
+  "generated_at": "2026-12-16T19:27:33Z",
   "hosts": [
     {
-      "checked_at": "2026-12-16T04:19:43Z",
+      "checked_at": "2026-12-16T19:27:33Z",
       "description": "People and applications on thite.site.",
       "discovered_by": [
         "certspotter"
@@ -25,7 +25,7 @@
       "url": "https://thite.site"
     },
     {
-      "checked_at": "2026-12-16T04:19:43Z",
+      "checked_at": "2026-12-16T19:27:33Z",
       "description": "",
       "discovered_by": [
         "manual"
@@ -46,7 +46,7 @@
       "url": "https://anika.thite.site"
     },
     {
-      "checked_at": "2026-12-16T04:19:43Z",
+      "checked_at": "2026-12-16T19:27:33Z",
       "description": "Anish Thite builds small tools, agent workflows, interactive explainers, and AI-adjacent web experiments.",
       "discovered_by": [
         "manual"
@@ -67,7 +67,7 @@
       "url": "https://anish.thite.site"
     },
     {
-      "checked_at": "2026-12-16T04:19:43Z",
+      "checked_at": "2026-12-16T19:27:33Z",
       "description": "atlas, a 2019 chatbot project: three GPT-2 Medium fine-tunes (Mark-1 to Mark-3) trained on PersonaChat-style conversations. Chat with any of them.",
       "discovered_by": [
         "certspotter",
@@ -89,7 +89,7 @@
       "url": "https://atlas.thite.site"
     },
     {
-      "checked_at": "2026-12-16T04:19:43Z",
+      "checked_at": "2026-12-16T19:27:33Z",
       "description": "Play heads-up blackjack against Jev, a small language model that calls its own hits and stands.",
       "discovered_by": [
         "certspotter"
@@ -110,7 +110,7 @@
       "url": "https://blackjack.thite.site"
     },
     {
-      "checked_at": "2026-12-16T04:19:43Z",
+      "checked_at": "2026-12-16T19:27:33Z",
       "description": "",
       "discovered_by": [
         "certspotter",
@@ -132,7 +132,7 @@
       "url": "https://board.thite.site"
     },
     {
-      "checked_at": "2026-12-16T04:19:43Z",
+      "checked_at": "2026-12-16T19:27:33Z",
       "description": "",
       "discovered_by": [
         "certspotter"
@@ -153,7 +153,7 @@
       "url": "https://chess.thite.site"
     },
     {
-      "checked_at": "2026-12-16T04:19:43Z",
+      "checked_at": "2026-12-16T19:27:33Z",
       "description": "An interactive map of who follows whom across the public Curius reading network.",
       "discovered_by": [
         "certspotter"
@@ -174,7 +174,7 @@
       "url": "https://curius-graph.thite.site"
     },
     {
-      "checked_at": "2026-12-16T04:19:43Z",
+      "checked_at": "2026-12-16T19:27:34Z",
       "description": "A live list of links Curius readers are saving and returning to.",
       "discovered_by": [
         "certspotter"
@@ -195,7 +195,7 @@
       "url": "https://curius-links.thite.site"
     },
     {
-      "checked_at": "2026-12-16T04:19:43Z",
+      "checked_at": "2026-12-16T19:27:34Z",
       "description": "A slowly turning, dithered planet rendered in real time in the browser.",
       "discovered_by": [
         "certspotter"
@@ -216,7 +216,7 @@
       "url": "https://dither-planet.thite.site"
     },
     {
-      "checked_at": "2026-12-16T04:19:43Z",
+      "checked_at": "2026-12-16T19:27:34Z",
       "description": "A daily Fermi estimation puzzle. Six guesses. Orders of magnitude matter.",
       "discovered_by": [
         "certspotter",
@@ -238,7 +238,7 @@
       "url": "https://fermi.thite.site"
     },
     {
-      "checked_at": "2026-12-16T04:19:43Z",
+      "checked_at": "2026-12-16T19:27:34Z",
       "description": "",
       "discovered_by": [
         "certspotter"
@@ -254,7 +254,7 @@
       "url": "https://figments.thite.site"
     },
     {
-      "checked_at": "2026-12-16T04:19:43Z",
+      "checked_at": "2026-12-16T19:27:34Z",
       "description": "Joke generators from 2020\u201322 (GPT-2 Medium and BART) that write jokes from keywords, questions or a first line, ranked by a BERT joke classifier.",
       "discovered_by": [
         "certspotter",
@@ -276,7 +276,7 @@
       "url": "https://humor.thite.site"
     },
     {
-      "checked_at": "2026-12-16T04:19:43Z",
+      "checked_at": "2026-12-16T19:27:34Z",
       "description": "Is towel up? Checked against the tailnet every minute.",
       "discovered_by": [
         "certspotter",
@@ -298,7 +298,7 @@
       "url": "https://infra.thite.site"
     },
     {
-      "checked_at": "2026-12-16T04:19:43Z",
+      "checked_at": "2026-12-16T19:27:34Z",
       "description": "Thirty-six Python interview lessons, 108 coding challenges, four interview quizzes, and 177 system-design exercises.",
       "discovered_by": [
         "certspotter"
@@ -319,7 +319,7 @@
       "url": "https://leetcode.thite.site"
     },
     {
-      "checked_at": "2026-12-16T04:19:43Z",
+      "checked_at": "2026-12-16T19:27:34Z",
       "description": "",
       "discovered_by": [
         "certspotter"
@@ -340,7 +340,7 @@
       "url": "https://lib.thite.site"
     },
     {
-      "checked_at": "2026-12-16T04:19:43Z",
+      "checked_at": "2026-12-16T19:27:34Z",
       "description": "",
       "discovered_by": [
         "certspotter"
@@ -361,7 +361,7 @@
       "url": "https://library.thite.site"
     },
     {
-      "checked_at": "2026-12-16T04:19:43Z",
+      "checked_at": "2026-12-16T19:27:34Z",
       "description": "",
       "discovered_by": [
         "certspotter",
@@ -383,7 +383,7 @@
       "url": "https://lights.thite.site"
     },
     {
-      "checked_at": "2026-12-16T04:19:43Z",
+      "checked_at": "2026-12-16T19:27:34Z",
       "description": "A heist and chase game across London, New York, San Francisco, Paris, Tokyo and Berlin. Steal three treasures and get away before midnight, or run the squad that stops it.",
       "discovered_by": [
         "certspotter",
@@ -405,7 +405,7 @@
       "url": "https://london-pursuit.thite.site"
     },
     {
-      "checked_at": "2026-12-16T04:19:43Z",
+      "checked_at": "2026-12-16T19:27:34Z",
       "description": "",
       "discovered_by": [
         "manual"
@@ -426,7 +426,7 @@
       "url": "https://mahesh.thite.site"
     },
     {
-      "checked_at": "2026-12-16T04:19:43Z",
+      "checked_at": "2026-12-16T19:27:34Z",
       "description": "",
       "discovered_by": [
         "certspotter"
@@ -447,7 +447,7 @@
       "url": "https://make-api.thite.site"
     },
     {
-      "checked_at": "2026-12-16T04:19:43Z",
+      "checked_at": "2026-12-16T19:27:34Z",
       "description": "",
       "discovered_by": [
         "certspotter"
@@ -466,7 +466,7 @@
       "url": "https://make.thite.site"
     },
     {
-      "checked_at": "2026-12-16T04:19:44Z",
+      "checked_at": "2026-12-16T19:27:34Z",
       "description": "A GPT-2 Medium fine-tuned on John Mulaney stand-up transcripts continues the start of a bit. Fan-made, not affiliated.",
       "discovered_by": [
         "certspotter",
@@ -488,7 +488,7 @@
       "url": "https://mulaney.thite.site"
     },
     {
-      "checked_at": "2026-12-16T04:19:44Z",
+      "checked_at": "2026-12-16T19:27:34Z",
       "description": "Learn negotiation by doing: ten readable lessons, interactive simulations, and practical debriefs.",
       "discovered_by": [
         "certspotter",
@@ -510,7 +510,7 @@
       "url": "https://negotiation-lab.thite.site"
     },
     {
-      "checked_at": "2026-12-16T04:19:44Z",
+      "checked_at": "2026-12-16T19:27:34Z",
       "description": "A quiet, procedural meteor shower viewed from beneath a dark summer sky.",
       "discovered_by": [
         "certspotter"
@@ -531,7 +531,7 @@
       "url": "https://night.thite.site"
     },
     {
-      "checked_at": "2026-12-16T04:19:44Z",
+      "checked_at": "2026-12-16T19:27:34Z",
       "description": "Play heads-up poker against Jev, a small language model that bets, bluffs and folds on its own.",
       "discovered_by": [
         "certspotter"
@@ -552,7 +552,7 @@
       "url": "https://poker.thite.site"
     },
     {
-      "checked_at": "2026-12-16T04:19:44Z",
+      "checked_at": "2026-12-16T19:27:34Z",
       "description": "A GPT-2 Medium fine-tuned in 2020 on r/gatech posts and comment threads writes a Georgia Tech subreddit post and its replies from a title.",
       "discovered_by": [
         "certspotter",
@@ -574,13 +574,13 @@
       "url": "https://redditbot.thite.site"
     },
     {
-      "checked_at": "2026-12-16T04:19:44Z",
+      "checked_at": "2026-12-16T19:27:34Z",
       "description": "",
       "discovered_by": [
         "manual"
       ],
       "error": "",
-      "final_url": "https://www.linkedin.com/in/sheetal-thite-98a3909",
+      "final_url": "https://www.linkedin.com/in/sheetal-thite-98a3909/",
       "host": "sheetal.thite.site",
       "ips": [
         "104.21.52.152",
@@ -595,7 +595,7 @@
       "url": "https://sheetal.thite.site"
     },
     {
-      "checked_at": "2026-12-16T04:19:44Z",
+      "checked_at": "2026-12-16T19:27:34Z",
       "description": "A free, play-money three-reel slot machine with real Las Vegas stepper math: weighted virtual reels, a full paytable and published odds.",
       "discovered_by": [
         "certspotter",
@@ -617,7 +617,7 @@
       "url": "https://slots.thite.site"
     },
     {
-      "checked_at": "2026-12-16T04:19:44Z",
+      "checked_at": "2026-12-16T19:27:35Z",
       "description": "A focused daily planner for intentional work.",
       "discovered_by": [
         "certspotter",
