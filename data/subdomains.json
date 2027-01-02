@@ -1,13 +1,13 @@
 {
-  "count": 30,
+  "count": 26,
   "domain": "thite.site",
-  "generated_at": "2027-01-01T17:25:37Z",
+  "generated_at": "2027-01-02T16:16:46Z",
   "hosts": [
     {
-      "checked_at": "2027-01-01T17:25:40Z",
+      "checked_at": "2027-01-02T16:16:57Z",
       "description": "People and applications on thite.site.",
       "discovered_by": [
-        "certspotter"
+        "crt.sh"
       ],
       "error": "",
       "final_url": "https://thite.site",
@@ -25,8 +25,8 @@
       "url": "https://thite.site"
     },
     {
-      "checked_at": "2027-01-01T17:25:40Z",
-      "description": "",
+      "checked_at": "2027-01-02T16:16:57Z",
+      "description": "Experience: Emory University School of Medicine \u00b7 Education: Emory University \u00b7 Location: Milford \u00b7 213 connections on LinkedIn. View Anika Thite\u2019s profile on LinkedIn, a professi\u2026",
       "discovered_by": [
         "manual"
       ],
@@ -41,12 +41,12 @@
       ],
       "protocol": "https",
       "state": "online",
-      "status": 999,
-      "title": "anika.thite.site",
+      "status": 200,
+      "title": "Anika Thite - Emory University School of Medicine | LinkedIn",
       "url": "https://anika.thite.site"
     },
     {
-      "checked_at": "2027-01-01T17:25:40Z",
+      "checked_at": "2027-01-02T16:16:57Z",
       "description": "Anish Thite builds small tools, agent workflows, interactive explainers, and AI-adjacent web experiments.",
       "discovered_by": [
         "manual"
@@ -67,10 +67,9 @@
       "url": "https://anish.thite.site"
     },
     {
-      "checked_at": "2027-01-01T17:25:40Z",
+      "checked_at": "2027-01-02T16:16:57Z",
       "description": "atlas, a 2019 chatbot project: three GPT-2 Medium fine-tunes (Mark-1 to Mark-3) trained on PersonaChat-style conversations. Chat with any of them.",
       "discovered_by": [
-        "certspotter",
         "manual"
       ],
       "error": "",
@@ -89,31 +88,10 @@
       "url": "https://atlas.thite.site"
     },
     {
-      "checked_at": "2027-01-01T17:25:40Z",
-      "description": "Play blackjack against Jev, a small AI that hits, stands and gloats.",
-      "discovered_by": [
-        "certspotter"
-      ],
-      "error": "",
-      "final_url": "https://blackjack.thite.site",
-      "host": "blackjack.thite.site",
-      "ips": [
-        "104.21.52.152",
-        "172.67.200.225",
-        "2606:4700:3032::ac43:c8e1",
-        "2606:4700:3033::6815:3498"
-      ],
-      "protocol": "https",
-      "state": "online",
-      "status": 200,
-      "title": "Blackjack with Jev",
-      "url": "https://blackjack.thite.site"
-    },
-    {
-      "checked_at": "2027-01-01T17:25:40Z",
+      "checked_at": "2027-01-02T16:16:57Z",
       "description": "",
       "discovered_by": [
-        "certspotter",
+        "crt.sh",
         "manual"
       ],
       "error": "",
@@ -132,31 +110,10 @@
       "url": "https://board.thite.site"
     },
     {
-      "checked_at": "2027-01-01T17:25:40Z",
-      "description": "Play chess against Jev, a small AI that wants your king.",
-      "discovered_by": [
-        "certspotter"
-      ],
-      "error": "",
-      "final_url": "https://chess.thite.site",
-      "host": "chess.thite.site",
-      "ips": [
-        "104.21.52.152",
-        "172.67.200.225",
-        "2606:4700:3032::ac43:c8e1",
-        "2606:4700:3033::6815:3498"
-      ],
-      "protocol": "https",
-      "state": "online",
-      "status": 200,
-      "title": "Chess with Jev",
-      "url": "https://chess.thite.site"
-    },
-    {
-      "checked_at": "2027-01-01T17:25:40Z",
+      "checked_at": "2027-01-02T16:16:57Z",
       "description": "An interactive map of who follows whom across the public Curius reading network.",
       "discovered_by": [
-        "certspotter"
+        "crt.sh"
       ],
       "error": "",
       "final_url": "https://curius-graph.thite.site",
@@ -174,10 +131,10 @@
       "url": "https://curius-graph.thite.site"
     },
     {
-      "checked_at": "2027-01-01T17:25:40Z",
+      "checked_at": "2027-01-02T16:16:57Z",
       "description": "A live list of links Curius readers are saving and returning to.",
       "discovered_by": [
-        "certspotter"
+        "crt.sh"
       ],
       "error": "",
       "final_url": "https://curius-links.thite.site",
@@ -195,31 +152,9 @@
       "url": "https://curius-links.thite.site"
     },
     {
-      "checked_at": "2027-01-01T17:25:40Z",
-      "description": "A slowly turning, dithered planet rendered in real time in the browser.",
-      "discovered_by": [
-        "certspotter"
-      ],
-      "error": "",
-      "final_url": "https://dither-planet.thite.site",
-      "host": "dither-planet.thite.site",
-      "ips": [
-        "104.21.52.152",
-        "172.67.200.225",
-        "2606:4700:3032::ac43:c8e1",
-        "2606:4700:3033::6815:3498"
-      ],
-      "protocol": "https",
-      "state": "online",
-      "status": 200,
-      "title": "Dither Planet",
-      "url": "https://dither-planet.thite.site"
-    },
-    {
-      "checked_at": "2027-01-01T17:25:40Z",
+      "checked_at": "2027-01-02T16:16:57Z",
       "description": "A daily Fermi estimation puzzle. Six guesses. Orders of magnitude matter.",
       "discovered_by": [
-        "certspotter",
         "manual"
       ],
       "error": "",
@@ -238,10 +173,10 @@
       "url": "https://fermi.thite.site"
     },
     {
-      "checked_at": "2027-01-01T17:25:40Z",
+      "checked_at": "2027-01-02T16:16:57Z",
       "description": "",
       "discovered_by": [
-        "certspotter"
+        "crt.sh"
       ],
       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
       "final_url": "",
@@ -254,10 +189,9 @@
       "url": "https://figments.thite.site"
     },
     {
-      "checked_at": "2027-01-01T17:25:40Z",
+      "checked_at": "2027-01-02T16:16:57Z",
       "description": "Joke generators from 2020\u201322 (GPT-2 Medium and BART) that write jokes from keywords, questions or a first line, ranked by a BERT joke classifier.",
       "discovered_by": [
-        "certspotter",
         "manual"
       ],
       "error": "",
@@ -276,10 +210,9 @@
       "url": "https://humor.thite.site"
     },
     {
-      "checked_at": "2027-01-01T17:25:40Z",
+      "checked_at": "2027-01-02T16:16:57Z",
       "description": "Are my machines up? Checked every minute.",
       "discovered_by": [
-        "certspotter",
         "manual"
       ],
       "error": "",
@@ -298,10 +231,10 @@
       "url": "https://infra.thite.site"
     },
     {
-      "checked_at": "2027-01-01T17:25:40Z",
+      "checked_at": "2027-01-02T16:16:57Z",
       "description": "Thirty-six Python interview lessons, 108 coding challenges, four interview quizzes, and 177 system-design exercises.",
       "discovered_by": [
-        "certspotter"
+        "crt.sh"
       ],
       "error": "",
       "final_url": "https://leetcode.thite.site",
@@ -319,10 +252,10 @@
       "url": "https://leetcode.thite.site"
     },
     {
-      "checked_at": "2027-01-01T17:25:40Z",
+      "checked_at": "2027-01-02T16:16:57Z",
       "description": "",
       "discovered_by": [
-        "certspotter"
+        "crt.sh"
       ],
       "error": "",
       "final_url": "https://athite.cloudflareaccess.com/cdn-cgi/access/login/lib.thite.site",
@@ -340,10 +273,10 @@
       "url": "https://lib.thite.site"
     },
     {
-      "checked_at": "2027-01-01T17:25:40Z",
+      "checked_at": "2027-01-02T16:16:57Z",
       "description": "",
       "discovered_by": [
-        "certspotter"
+        "crt.sh"
       ],
       "error": "",
       "final_url": "https://athite.cloudflareaccess.com/cdn-cgi/access/login/library.thite.site",
@@ -361,10 +294,9 @@
       "url": "https://library.thite.site"
     },
     {
-      "checked_at": "2027-01-01T17:25:40Z",
+      "checked_at": "2027-01-02T16:16:57Z",
       "description": "",
       "discovered_by": [
-        "certspotter",
         "manual"
       ],
       "error": "",
@@ -383,10 +315,9 @@
       "url": "https://lights.thite.site"
     },
     {
-      "checked_at": "2027-01-01T17:25:40Z",
+      "checked_at": "2027-01-02T16:16:57Z",
       "description": "A heist and chase game across London, New York, San Francisco, Paris, Tokyo and Berlin. Steal three treasures and get away before midnight, or run the squad that stops it.",
       "discovered_by": [
-        "certspotter",
         "manual"
       ],
       "error": "",
@@ -405,8 +336,8 @@
       "url": "https://london-pursuit.thite.site"
     },
     {
-      "checked_at": "2027-01-01T17:25:40Z",
-      "description": "",
+      "checked_at": "2027-01-02T16:16:57Z",
+      "description": "Summary: Software professional experienced in building applications for portfolio\u2026 \u00b7 Experience: Axiom Investors \u00b7 Education: Walchand College of Engineering \u00b7 Location: Greenwich\u2026",
       "discovered_by": [
         "manual"
       ],
@@ -421,15 +352,15 @@
       ],
       "protocol": "https",
       "state": "online",
-      "status": 999,
-      "title": "mahesh.thite.site",
+      "status": 200,
+      "title": "Mahesh Thite - Axiom Investors | LinkedIn",
       "url": "https://mahesh.thite.site"
     },
     {
-      "checked_at": "2027-01-01T17:25:41Z",
+      "checked_at": "2027-01-02T16:16:57Z",
       "description": "",
       "discovered_by": [
-        "certspotter"
+        "crt.sh"
       ],
       "error": "",
       "final_url": "https://make-api.thite.site",
@@ -447,10 +378,10 @@
       "url": "https://make-api.thite.site"
     },
     {
-      "checked_at": "2027-01-01T17:25:41Z",
+      "checked_at": "2027-01-02T16:16:58Z",
       "description": "",
       "discovered_by": [
-        "certspotter"
+        "crt.sh"
       ],
       "error": "",
       "final_url": "https://make.thite.site",
@@ -466,10 +397,9 @@
       "url": "https://make.thite.site"
     },
     {
-      "checked_at": "2027-01-01T17:25:41Z",
+      "checked_at": "2027-01-02T16:16:58Z",
       "description": "A GPT-2 Medium fine-tuned on John Mulaney stand-up transcripts continues the start of a bit. Fan-made, not affiliated.",
       "discovered_by": [
-        "certspotter",
         "manual"
       ],
       "error": "",
@@ -488,10 +418,9 @@
       "url": "https://mulaney.thite.site"
     },
     {
-      "checked_at": "2027-01-01T17:25:41Z",
+      "checked_at": "2027-01-02T16:16:58Z",
       "description": "Learn negotiation by doing: ten readable lessons, interactive simulations, and practical debriefs.",
       "discovered_by": [
-        "certspotter",
         "manual"
       ],
       "error": "",
@@ -510,10 +439,10 @@
       "url": "https://negotiation-lab.thite.site"
     },
     {
-      "checked_at": "2027-01-01T17:25:41Z",
+      "checked_at": "2027-01-02T16:16:58Z",
       "description": "Tonight",
       "discovered_by": [
-        "certspotter"
+        "crt.sh"
       ],
       "error": "",
       "final_url": "https://night.thite.site",
@@ -531,31 +460,9 @@
       "url": "https://night.thite.site"
     },
     {
-      "checked_at": "2027-01-01T17:25:41Z",
-      "description": "Play heads-up poker against Jev, a small AI that bets, bluffs and folds.",
-      "discovered_by": [
-        "certspotter"
-      ],
-      "error": "",
-      "final_url": "https://poker.thite.site",
-      "host": "poker.thite.site",
-      "ips": [
-        "104.21.52.152",
-        "172.67.200.225",
-        "2606:4700:3032::ac43:c8e1",
-        "2606:4700:3033::6815:3498"
-      ],
-      "protocol": "https",
-      "state": "online",
-      "status": 200,
-      "title": "Poker with Jev",
-      "url": "https://poker.thite.site"
-    },
-    {
-      "checked_at": "2027-01-01T17:25:41Z",
+      "checked_at": "2027-01-02T16:16:58Z",
       "description": "A GPT-2 Medium fine-tuned in 2020 on r/gatech posts and comment threads writes a Georgia Tech subreddit post and its replies from a title.",
       "discovered_by": [
-        "certspotter",
         "manual"
       ],
       "error": "",
@@ -574,13 +481,13 @@
       "url": "https://redditbot.thite.site"
     },
     {
-      "checked_at": "2027-01-01T17:25:41Z",
+      "checked_at": "2027-01-02T16:16:58Z",
       "description": "",
       "discovered_by": [
         "manual"
       ],
       "error": "",
-      "final_url": "https://www.linkedin.com/in/sheetal-thite-98a3909/",
+      "final_url": "https://www.linkedin.com/in/sheetal-thite-98a3909",
       "host": "sheetal.thite.site",
       "ips": [
         "104.21.52.152",
@@ -595,10 +502,9 @@
       "url": "https://sheetal.thite.site"
     },
     {
-      "checked_at": "2027-01-01T17:25:41Z",
+      "checked_at": "2027-01-02T16:16:58Z",
       "description": "A free, play-money three-reel slot machine with real Las Vegas stepper math: weighted virtual reels, a full paytable and published odds.",
       "discovered_by": [
-        "certspotter",
         "manual"
       ],
       "error": "",
@@ -617,10 +523,9 @@
       "url": "https://slots.thite.site"
     },
     {
-      "checked_at": "2027-01-01T17:25:41Z",
+      "checked_at": "2027-01-02T16:16:58Z",
       "description": "A focused daily planner for intentional work.",
       "discovered_by": [
-        "certspotter",
         "manual"
       ],
       "error": "",
@@ -642,5 +547,7 @@
   "private": {
     "private": 10
   },
-  "source_errors": []
+  "source_errors": [
+    "certspotter: TimeoutError: The read operation timed out"
+  ]
 }
